@@ -23,7 +23,7 @@ router.get('/menu', async (req, res) => {
 
 router.post('/sales', async (req, res) => {
   try {
-    const { menu_id, topping_id, jumlah } = req.body;
+    const { menu_id, topping_id, jumlah } = req.body ?? {};
 
     const menuId = Number(menu_id);
     if (!Number.isInteger(menuId) || menuId <= 0) {
