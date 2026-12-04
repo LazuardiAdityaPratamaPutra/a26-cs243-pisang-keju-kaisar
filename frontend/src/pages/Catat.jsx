@@ -8,7 +8,17 @@ import Status from '../components/Status';
 
 const bersihkanJumlah = (teks) => teks.replace(/\D/g, '').replace(/^0+/, '');
 
-export default function Catat() {
+function gabung(daftar, baru) {
+  const ada = daftar.find(
+    (b) => b.menu_id === baru.menu_id && b.topping_id === baru.topping_id,
+  );
+  if (!ada) return [...daftar, baru];
+  return daftar.map((b) =>
+    b === ada ? { ...b, jumlah: Math.min(99, b.jumlah + baru.jumlah) } : b,
+  );
+}
+
+export default function Catat({ keranjang, setKeranjang }) {
   const [menu, setMenu] = useState([]);
   const [topping, setTopping] = useState([]);
   const [menuId, setMenuId] = useState('');
@@ -59,26 +69,90 @@ export default function Catat() {
   // Tampilkan "proses", jalankan aksi, lalu "berhasil" atau "gagal"
   async function jalankan(pesanProses, aksi) {
     setStatus({ tipe: 'loading', pesan: pesanProses });
+    let hasil;
     try {
-      const hasil = await aksi();
+      hasil = await aksi();
+    } catch (err) {
+      return setStatus({ tipe: 'gagal', pesan: err.message });
+    }
+    // Aksi sudah berhasil. Kalau hanya memuat ulang riwayat yang gagal,
+    // jangan tampil "gagal" karena pengguna bisa mencatat dua kali.
+    try {
       await muatRiwayat();
       setStatus({ tipe: 'sukses', pesan: hasil.pesan });
-    } catch (err) {
-      setStatus({ tipe: 'gagal', pesan: err.message });
+    } catch {
+      setStatus({
+        tipe: 'sukses',
+        pesan: `${hasil.pesan} (riwayat belum bisa dimuat ulang, muat ulang halaman)`,
+      });
     }
   }
 
   const sibuk = status.tipe === 'loading';
-  const m = menu.find((x) => String(x.id) === menuId);
-  const t = topping.find((x) => String(x.id) === toppingId);
-  const total = m ? jumlah * (m.harga + (t ? t.harga : 0)) : 0;
-  const ringkas = m
-    ? `${m.nama}${t ? ` + ${t.nama}` : ''} × ${jumlah}`
-    : 'Pilih menu dulu';
+
+  const hargaMenu = (id) => menu.find((x) => x.id === id)?.harga ?? 0;
+  const hargaTopping = (id) =>
+    id === null ? 0 : (topping.find((x) => x.id === id)?.harga ?? 0);
+  const namaBaris = (b) => {
+    const nm = menu.find((x) => x.id === b.menu_id)?.nama ?? 'Menu';
+    const tp =
+      b.topping_id === null
+        ? null
+        : topping.find((x) => x.id === b.topping_id)?.nama;
+    return tp ? `${nm} + ${tp}` : nm;
+  };
+  const satuanBaris = (b) => hargaMenu(b.menu_id) + hargaTopping(b.topping_id);
+
+  // Pilihan di atas yang belum dimasukkan ke pesanan ikut dihitung dan disimpan
+  const draft = menuId
+    ? {
+        menu_id: Number(menuId),
+        topping_id: toppingId ? Number(toppingId) : null,
+        jumlah,
+      }
+    : null;
+  const baris = draft ? gabung(keranjang, draft) : keranjang;
+  const total = baris.reduce((jml, b) => jml + b.jumlah * satuanBaris(b), 0);
+  const porsi = baris.reduce((jml, b) => jml + b.jumlah, 0);
+  const ringkas =
+    baris.length === 0
+      ? 'Pilih menu dulu'
+      : baris.length === 1
+        ? `${namaBaris(baris[0])} × ${baris[0].jumlah}`
+        : `${baris.length} item · ${porsi} porsi`;
+
+  function resetPilihan() {
+    setMenuId('');
+    setToppingId('');
+    setJumlah(1);
+  }
+
+  function tambahKePesanan() {
+    if (!draft) {
+      return setStatus({ tipe: 'gagal', pesan: 'Pilih menu terlebih dahulu.' });
+    }
+    setKeranjang((k) => gabung(k, draft));
+    resetPilihan();
+    setStatus({ tipe: 'idle', pesan: '' });
+  }
+
+  function ubahJumlahBaris(b, selisih) {
+    setKeranjang((k) =>
+      k.map((x) =>
+        x === b
+          ? { ...x, jumlah: Math.min(99, Math.max(1, x.jumlah + selisih)) }
+          : x,
+      ),
+    );
+  }
+
+  function hapusBaris(b) {
+    setKeranjang((k) => k.filter((x) => x !== b));
+  }
 
   function simpan(e) {
     e.preventDefault();
-    if (!menuId) {
+    if (baris.length === 0) {
       return setStatus({ tipe: 'gagal', pesan: 'Pilih menu terlebih dahulu.' });
     }
     if (!Number.isInteger(jumlah) || jumlah < 1 || jumlah > 99) {
@@ -90,16 +164,11 @@ export default function Catat() {
     jalankan('Menyimpan...', async () => {
       const hasil = await panggil('/api/sales', {
         method: 'POST',
-        body: {
-          menu_id: Number(menuId),
-          topping_id: toppingId ? Number(toppingId) : null,
-          jumlah,
-        },
+        body: { items: baris },
       });
-      setMenuId('');
-      setToppingId('');
-      setJumlah(1);
-      return { pesan: `Tersimpan: ${rupiah(hasil.data.total)}` };
+      setKeranjang([]);
+      resetPilihan();
+      return { pesan: `Tersimpan: ${rupiah(hasil.total)}` };
     });
   }
 
@@ -238,6 +307,66 @@ export default function Catat() {
             </button>
           </div>
         </div>
+        <button
+          type="button"
+          onClick={tambahKePesanan}
+          className="tombol-kecil w-full"
+        >
+          + Tambah ke pesanan
+        </button>
+
+        {keranjang.length > 0 && (
+          <section aria-labelledby="judul-pesanan">
+            <h2 id="judul-pesanan" className="mb-1 text-[15px] font-bold">
+              Pesanan ({keranjang.length} item)
+            </h2>
+            <ul className="daftar-struk">
+              {keranjang.map((b) => (
+                <li
+                  key={`${b.menu_id}-${b.topping_id ?? 0}`}
+                  className="flex items-center justify-between gap-3 py-3"
+                >
+                  <div className="min-w-0">
+                    <p className="leading-snug font-bold">{namaBaris(b)}</p>
+                    <p className="text-sm text-redup tabular-nums">
+                      {rupiah(satuanBaris(b))} × {b.jumlah} ={' '}
+                      {rupiah(satuanBaris(b) * b.jumlah)}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      aria-label={`Kurangi ${namaBaris(b)}`}
+                      onClick={() => ubahJumlahBaris(b, -1)}
+                      className="tombol-kecil w-10 px-0"
+                    >
+                      −
+                    </button>
+                    <span className="w-6 text-center font-bold tabular-nums">
+                      {b.jumlah}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={`Tambah ${namaBaris(b)}`}
+                      onClick={() => ubahJumlahBaris(b, 1)}
+                      className="tombol-kecil w-10 px-0"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Hapus ${namaBaris(b)} dari pesanan`}
+                      onClick={() => hapusBaris(b)}
+                      className="tombol-kecil tombol-bahaya w-10 px-0"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="sticky bottom-[84px] z-[5] -mx-4 -mb-5 space-y-4 rounded-b-[22px] border-t-2 border-dashed border-daun/30 bg-susu px-4 pt-4 pb-5">
           <div className="flex items-end justify-between gap-4">

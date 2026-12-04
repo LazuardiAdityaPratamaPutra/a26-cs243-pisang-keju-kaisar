@@ -10,7 +10,7 @@ const TAB = [
 
 export default function App() {
   const [halaman, setHalaman] = useState('catat');
-
+  const [keranjang, setKeranjang] = useState([]);
   return (
     <>
       <header className="kepala px-4 pt-6 pb-9">
@@ -35,7 +35,7 @@ export default function App() {
 
       <main className="mx-auto max-w-md px-4 pt-9 pb-36">
         {halaman === 'catat' ? (
-          <Catat />
+          <Catat keranjang={keranjang} setKeranjang={setKeranjang} />
         ) : (
           <TutupHari onLihatRiwayat={() => setHalaman('catat')} />
         )}
