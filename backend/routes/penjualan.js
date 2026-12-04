@@ -21,12 +21,15 @@ router.get('/menu', async (req, res) => {
   }
 });
 
-router.post('/sales', async (req, res) => {
-  try {
-    const { menu_id, topping_id, jumlah } = req.body ?? {};
+const MAKS_BARIS = 30;
 
-    const menuId = Number(menu_id);
-    if (!Number.isInteger(menuId) || menuId <= 0) {
+router.post('/sales', async (req, res) => {
+  let client;
+  try {
+    const body = req.body ?? {};
+    const mentah = Array.isArray(body.items) ? body.items : [body];
+
+    if (mentah.length === 0) {
       return galat(
         res,
         400,
@@ -34,68 +37,109 @@ router.post('/sales', async (req, res) => {
         'Pilih menu terlebih dahulu.',
       );
     }
-
-    const qty = Number(jumlah);
-    if (!Number.isInteger(qty) || qty < 1 || qty > 99) {
+    if (mentah.length > MAKS_BARIS) {
       return galat(
         res,
         400,
         'INPUT_TIDAK_VALID',
-        'Jumlah harus angka bulat antara 1 dan 99.',
+        `Satu pesanan maksimal ${MAKS_BARIS} baris.`,
       );
     }
-
-    let toppingId = null;
-    if (topping_id !== undefined && topping_id !== null && topping_id !== '') {
-      toppingId = Number(topping_id);
-      if (!Number.isInteger(toppingId) || toppingId <= 0) {
-        return galat(res, 400, 'INPUT_TIDAK_VALID', 'Topping tidak valid.');
+    const baris = [];
+    for (const item of mentah) {
+      const menuId = Number(item?.menu_id);
+      if (!Number.isInteger(menuId) || menuId <= 0) {
+        return galat(
+          res,
+          400,
+          'INPUT_TIDAK_VALID',
+          'Pilih menu terlebih dahulu.',
+        );
       }
+
+      const qty = Number(item?.jumlah);
+      if (!Number.isInteger(qty) || qty < 1 || qty > 99) {
+        return galat(
+          res,
+          400,
+          'INPUT_TIDAK_VALID',
+          'Jumlah harus angka bulat antara 1 dan 99.',
+        );
+      }
+
+      let toppingId = null;
+      const tpMentah = item?.topping_id;
+      if (tpMentah !== undefined && tpMentah !== null && tpMentah !== '') {
+        toppingId = Number(tpMentah);
+        if (!Number.isInteger(toppingId) || toppingId <= 0) {
+          return galat(res, 400, 'INPUT_TIDAK_VALID', 'Topping tidak valid.');
+        }
+      }
+      baris.push({ menuId, toppingId, qty });
     }
 
-    const menu = await pool.query('SELECT harga FROM menu WHERE id = $1', [
-      menuId,
-    ]);
-    if (menu.rowCount === 0) {
-      return galat(res, 400, 'INPUT_TIDAK_VALID', 'Menu tidak ditemukan.');
-    }
-    const hargaSatuan = menu.rows[0].harga;
+    // Harga selalu diambil dari database, bukan dari frontend
+    const idMenu = [...new Set(baris.map((b) => b.menuId))];
+    const idTopping = [
+      ...new Set(baris.map((b) => b.toppingId).filter((x) => x !== null)),
+    ];
+    const menu = await pool.query(
+      'SELECT id, harga FROM menu WHERE id = ANY($1::int[])',
+      [idMenu],
+    );
+    const hargaMenu = new Map(menu.rows.map((r) => [r.id, r.harga]));
+    const topping = await pool.query(
+      'SELECT id, harga FROM topping WHERE id = ANY($1::int[])',
+      [idTopping],
+    );
+    const hargaTp = new Map(topping.rows.map((r) => [r.id, r.harga]));
 
-    let hargaTopping = 0;
-    if (toppingId !== null) {
-      const tp = await pool.query('SELECT harga FROM topping WHERE id = $1', [
-        toppingId,
-      ]);
-      if (tp.rowCount === 0) {
+    for (const b of baris) {
+      if (!hargaMenu.has(b.menuId)) {
+        return galat(res, 400, 'INPUT_TIDAK_VALID', 'Menu tidak ditemukan.');
+      }
+      if (b.toppingId !== null && !hargaTp.has(b.toppingId)) {
         return galat(res, 400, 'INPUT_TIDAK_VALID', 'Topping tidak ditemukan.');
       }
-      hargaTopping = tp.rows[0].harga;
     }
 
-    const total = qty * (hargaSatuan + hargaTopping);
+    // Semua baris disimpan sekaligus: kalau satu gagal, tidak ada yang tersimpan.
+    client = await pool.connect();
+    await client.query('BEGIN');
+    const tersimpan = [];
+    for (const b of baris) {
+      const hargaSatuan = hargaMenu.get(b.menuId);
+      const hargaTopping = b.toppingId === null ? 0 : hargaTp.get(b.toppingId);
+      const total = b.qty * (hargaSatuan + hargaTopping);
+      const hasil = await client.query(
+        `INSERT INTO transaksi
+           (id_transaksi, tanggal, jam, menu_id, topping_id, jumlah,
+            harga_satuan, harga_topping, total, status, sumber)
+         VALUES
+           ('TRX-' || lpad(nextval('seq_transaksi')::text, 6, '0'),
+            (now() AT TIME ZONE 'Asia/Jakarta')::date,
+            (now() AT TIME ZONE 'Asia/Jakarta')::time(0),
+            $1, $2, $3, $4, $5, $6, 'selesai', 'aplikasi')
+         RETURNING id_transaksi, to_char(tanggal, 'YYYY-MM-DD') AS tanggal,
+                   to_char(jam, 'HH24:MI') AS jam, menu_id, topping_id,
+                   jumlah, harga_satuan, harga_topping, total, status`,
+        [b.menuId, b.toppingId, b.qty, hargaSatuan, hargaTopping, total],
+      );
+      tersimpan.push(hasil.rows[0]);
+    }
+    await client.query('COMMIT');
 
-    // Tanggal dan jam dihitung di database dengan zona waktu WIB
-    const hasil = await pool.query(
-      `INSERT INTO transaksi
-         (id_transaksi, tanggal, jam, menu_id, topping_id, jumlah,
-          harga_satuan, harga_topping, total, status, sumber)
-       VALUES
-         ('TRX-' || lpad(nextval('seq_transaksi')::text, 6, '0'),
-          (now() AT TIME ZONE 'Asia/Jakarta')::date,
-          (now() AT TIME ZONE 'Asia/Jakarta')::time(0),
-          $1, $2, $3, $4, $5, $6, 'selesai', 'aplikasi')
-       RETURNING id_transaksi, to_char(tanggal, 'YYYY-MM-DD') AS tanggal,
-                 to_char(jam, 'HH24:MI') AS jam, menu_id, topping_id,
-                 jumlah, harga_satuan, harga_topping, total, status`,
-      [menuId, toppingId, qty, hargaSatuan, hargaTopping, total],
-    );
-
-    res
-      .status(201)
-      .json({ pesan: 'Penjualan tersimpan.', data: hasil.rows[0] });
+    res.status(201).json({
+      pesan: 'Penjualan tersimpan.',
+      total: tersimpan.reduce((jml, r) => jml + r.total, 0),
+      data: tersimpan,
+    });
   } catch (err) {
+    if (client) await client.query('ROLLBACK').catch(() => {});
     console.error(err);
     galat(res, 500, 'SERVER_ERROR', 'Gagal menyimpan penjualan. Coba lagi.');
+  } finally {
+    if (client) client.release();
   }
 });
 
