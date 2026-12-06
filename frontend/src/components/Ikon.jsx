@@ -99,3 +99,38 @@ export function IkonTurun({ className }) {
     </Dasar>
   );
 }
+
+export function IkonGrafik({ className }) {
+  return (
+    <Dasar className={className}>
+      <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
+    </Dasar>
+  );
+}
+
+export function IkonUang({ className }) {
+  return (
+    <Dasar className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.4-2.5-1.2M12 6.5V8M12 16v1.5" />
+    </Dasar>
+  );
+}
+
+export function IkonKotak({ className }) {
+  return (
+    <Dasar className={className}>
+      <path d="M4 8l8-4 8 4v8l-8 4-8-4z" />
+      <path d="M4 8l8 4 8-4M12 12v8" />
+    </Dasar>
+  );
+}
+
+export function IkonKalender({ className }) {
+  return (
+    <Dasar className={className}>
+      <rect x="4" y="5" width="16" height="15" rx="3" />
+      <path d="M8 3v4M16 3v4M4 10h16" />
+    </Dasar>
+  );
+}
