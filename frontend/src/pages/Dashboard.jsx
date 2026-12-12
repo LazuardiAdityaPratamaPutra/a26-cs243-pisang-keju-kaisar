@@ -15,12 +15,10 @@ export default function Dashboard() {
   const [dari, setDari] = useState('');
   const [sampai, setSampai] = useState('');
 
-  // Rentang tertukar (dari > sampai): jangan panggil API, tampilkan peringatan
   const salah = Boolean(dari && sampai && dari > sampai);
   const filter = salah ? { dari: '', sampai: '' } : { dari, sampai };
 
   const ringkasan = useDashboard('ringkasan', filter);
-  // Panggilan tanpa filter, hanya untuk tahu tanggal data paling akhir (dipakai tombol preset)
   const penuh = useDashboard('ringkasan', {});
   const batas = penuh.json?.periode?.sampai ?? '';
 
@@ -36,7 +34,7 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-[28px] leading-none">
+          <h2 className="font-display text-[28px] leading-none lg:text-[32px]">
             Dashboard penjualan
           </h2>
           {periode && !salah && (

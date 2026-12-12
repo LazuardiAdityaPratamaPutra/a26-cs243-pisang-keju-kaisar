@@ -1,13 +1,13 @@
-import { IkonPeringatan, IkonPutar } from '../Ikon';
+import { IkonPeringatan } from '../Ikon';
+import { KerangkaGrafik } from '../Kerangka';
 
-// Pembungkus semua grafik: judul, satuan, dan 3 kondisi (memuat, gagal, kosong).
-// "hasil" berasal dari useDashboard. Isi grafik diberikan lewat children(data).
 export default function KartuGrafik({
   judul,
   satuan,
   aksi,
   hasil,
   tinggi = 'min-h-64',
+  bentuk = 'batang',
   children,
 }) {
   return (
@@ -21,15 +21,7 @@ export default function KartuGrafik({
       </header>
 
       <div className={tinggi}>
-        {hasil.status === 'memuat' && (
-          <div
-            role="status"
-            className="flex h-full min-h-64 flex-col items-center justify-center gap-3 text-redup"
-          >
-            <IkonPutar className="h-8 w-8 animate-spin text-daun motion-reduce:animate-none" />
-            <p className="text-sm font-semibold">Memuat...</p>
-          </div>
-        )}
+        {hasil.status === 'memuat' && <KerangkaGrafik bentuk={bentuk} />}
 
         {hasil.status === 'gagal' && (
           <div

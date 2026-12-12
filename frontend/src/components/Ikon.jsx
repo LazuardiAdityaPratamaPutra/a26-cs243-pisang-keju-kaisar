@@ -134,3 +134,21 @@ export function IkonKalender({ className }) {
     </Dasar>
   );
 }
+
+export function IkonChat({ className }) {
+  return (
+    <Dasar className={className}>
+      <path d="M5 4h14a2 2 0 012 2v9a2 2 0 01-2 2h-8l-5 4v-4H5a2 2 0 01-2-2V6a2 2 0 012-2z" />
+      <path d="M8 9h8M8 12.5h5" />
+    </Dasar>
+  );
+}
+
+export function IkonKirim({ className }) {
+  return (
+    <Dasar className={className}>
+      <path d="M21 3L3 10.5l7 3 3 7z" />
+      <path d="M10 13.5L21 3" />
+    </Dasar>
+  );
+}

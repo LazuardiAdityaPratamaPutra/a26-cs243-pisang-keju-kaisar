@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+joblib
+# Versi dikunci sama dengan saat model.joblib dilatih (tim AE). Versi lain
+# memunculkan InconsistentVersionWarning atau model gagal dimuat.
+scikit-learn==1.9.1
+pandas>=3.0
+numpy

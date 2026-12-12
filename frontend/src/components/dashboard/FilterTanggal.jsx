@@ -13,11 +13,14 @@ export default function FilterTanggal({ dari, sampai, batas, onUbah, salah }) {
   }
 
   const kelasInput =
-    'min-h-11 w-full rounded-xl border-2 border-daun bg-white px-3 text-[15px] font-semibold';
+    'min-h-11 w-full rounded-xl border-2 border-daun bg-white px-3 text-[15px] font-semibold lg:rounded-lg lg:border lg:border-[#d9d0a8]';
 
   return (
-    <section aria-label="Filter tanggal" className="nampan space-y-3 p-4">
-      <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+    <section
+      aria-label="Filter tanggal"
+      className="nampan space-y-3 p-4 lg:flex lg:flex-wrap lg:items-end lg:gap-x-8 lg:gap-y-3 lg:space-y-0 lg:px-5 lg:py-4"
+    >
+      <div className="grid grid-cols-2 gap-3 sm:max-w-md lg:w-[400px]">
         <label className="block">
           <span className="text-[13px] font-bold text-redup">Dari</span>
           <input
@@ -55,7 +58,7 @@ export default function FilterTanggal({ dari, sampai, batas, onUbah, salah }) {
       </div>
 
       {salah && (
-        <p role="alert" className="text-sm font-semibold text-merah">
+        <p role="alert" className="text-sm font-semibold text-merah lg:w-full">
           Tanggal "Dari" tidak boleh setelah tanggal "Sampai".
         </p>
       )}

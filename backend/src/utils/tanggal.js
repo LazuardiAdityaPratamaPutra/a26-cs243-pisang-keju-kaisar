@@ -7,3 +7,10 @@ export async function hariIniWIB() {
   );
   return r.rows[0].t;
 }
+
+// Geser tanggal YYYY-MM-DD sebanyak n hari tanpa terpengaruh zona waktu
+export function geserHari(iso, n) {
+  const [tahun, bulan, hari] = iso.split('-').map(Number);
+  const d = new Date(Date.UTC(tahun, bulan - 1, hari + n));
+  return d.toISOString().slice(0, 10);
+}
