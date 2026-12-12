@@ -3,7 +3,7 @@ import { panggil, rupiah } from '../api';
 import { ribuan, tanggalPanjang } from '../format';
 import GalatMuat from '../components/GalatMuat';
 import { IkonCek, IkonMinus, IkonPlus } from '../components/Ikon';
-import Memuat from '../components/Memuat';
+import { KerangkaCatat } from '../components/Kerangka';
 import Status from '../components/Status';
 
 const bersihkanJumlah = (teks) => teks.replace(/\D/g, '').replace(/^0+/, '');
@@ -66,7 +66,6 @@ export default function Catat({ keranjang, setKeranjang }) {
     setRiwayat(await panggil('/api/sales'));
   }
 
-  // Tampilkan "proses", jalankan aksi, lalu "berhasil" atau "gagal"
   async function jalankan(pesanProses, aksi) {
     setStatus({ tipe: 'loading', pesan: pesanProses });
     let hasil;
@@ -75,8 +74,6 @@ export default function Catat({ keranjang, setKeranjang }) {
     } catch (err) {
       return setStatus({ tipe: 'gagal', pesan: err.message });
     }
-    // Aksi sudah berhasil. Kalau hanya memuat ulang riwayat yang gagal,
-    // jangan tampil "gagal" karena pengguna bisa mencatat dua kali.
     try {
       await muatRiwayat();
       setStatus({ tipe: 'sukses', pesan: hasil.pesan });
@@ -103,7 +100,6 @@ export default function Catat({ keranjang, setKeranjang }) {
   };
   const satuanBaris = (b) => hargaMenu(b.menu_id) + hargaTopping(b.topping_id);
 
-  // Pilihan di atas yang belum dimasukkan ke pesanan ikut dihitung dan disimpan
   const draft = menuId
     ? {
         menu_id: Number(menuId),
@@ -210,191 +206,230 @@ export default function Catat({ keranjang, setKeranjang }) {
     );
   }
 
-  if (memuat) return <Memuat />;
+  if (memuat) return <KerangkaCatat />;
   if (galatMuat) return <GalatMuat pesan={galatMuat} onCoba={cobaLagi} />;
 
   return (
     <div className="space-y-8">
-      <form onSubmit={simpan} className="nampan space-y-6 p-4 pb-5">
-        <fieldset>
-          <legend className="mb-2.5 text-[15px] font-bold">Menu</legend>
-          <div className="grid grid-cols-2 gap-2.5">
-            {menu.map((x) => {
-              const aktif = String(x.id) === menuId;
-              return (
-                <button
-                  key={x.id}
-                  type="button"
-                  aria-pressed={aktif}
-                  onClick={() => setMenuId(aktif ? '' : String(x.id))}
-                  className="ubin"
-                >
-                  <span className="block text-[15px] leading-tight font-bold">
-                    {x.nama}
-                  </span>
-                  <span className="harga mt-1 block text-sm tabular-nums">
-                    {rupiah(x.harga)}
-                  </span>
-                  {aktif && (
-                    <IkonCek className="absolute right-2.5 bottom-2.5 h-5 w-5 text-daun" />
-                  )}
-                </button>
-              );
-            })}
+      <form
+        onSubmit={simpan}
+        className="kartu-hp flex flex-col gap-6 p-4 pb-5 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8 lg:p-0 xl:grid-cols-[minmax(0,1fr)_380px]"
+      >
+        <div className="contents lg:flex lg:flex-col lg:gap-6">
+          <div className="panel-desktop">
+            <fieldset>
+              <legend className="mb-2.5 text-[15px] font-bold lg:mb-4 lg:text-base">
+                Menu
+              </legend>
+              <div className="grid grid-cols-2 gap-2.5 lg:gap-3 xl:grid-cols-3">
+                {menu.map((x) => {
+                  const aktif = String(x.id) === menuId;
+                  return (
+                    <button
+                      key={x.id}
+                      type="button"
+                      aria-pressed={aktif}
+                      onClick={() => setMenuId(aktif ? '' : String(x.id))}
+                      className="ubin"
+                    >
+                      <span className="block text-[15px] leading-tight font-bold">
+                        {x.nama}
+                      </span>
+                      <span className="harga mt-1 block text-sm tabular-nums">
+                        {rupiah(x.harga)}
+                      </span>
+                      {aktif && (
+                        <IkonCek className="absolute right-2.5 bottom-2.5 h-5 w-5 text-daun" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
           </div>
-        </fieldset>
 
-        <fieldset>
-          <legend className="mb-2.5 text-[15px] font-bold">
-            Topping{' '}
-            <span className="font-medium text-redup">(boleh kosong)</span>
-          </legend>
-          <div className="flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              aria-pressed={toppingId === ''}
-              onClick={() => setToppingId('')}
-              className="chip"
-            >
-              Tanpa topping
-            </button>
-            {topping.map((x) => {
-              const aktif = String(x.id) === toppingId;
-              return (
+          <div className="panel-desktop contents lg:flex lg:flex-col lg:gap-6">
+            <fieldset>
+              <legend className="mb-2.5 text-[15px] font-bold lg:mb-4 lg:text-base">
+                Topping{' '}
+                <span className="font-medium text-redup">(boleh kosong)</span>
+              </legend>
+              <div className="flex flex-wrap gap-2.5">
                 <button
-                  key={x.id}
                   type="button"
-                  aria-pressed={aktif}
-                  onClick={() => setToppingId(aktif ? '' : String(x.id))}
+                  aria-pressed={toppingId === ''}
+                  onClick={() => setToppingId('')}
                   className="chip"
                 >
-                  {x.nama}{' '}
-                  <span className="harga font-semibold tabular-nums">
-                    +{ribuan(x.harga)}
-                  </span>
+                  Tanpa topping
                 </button>
-              );
-            })}
-          </div>
-        </fieldset>
+                {topping.map((x) => {
+                  const aktif = String(x.id) === toppingId;
+                  return (
+                    <button
+                      key={x.id}
+                      type="button"
+                      aria-pressed={aktif}
+                      onClick={() => setToppingId(aktif ? '' : String(x.id))}
+                      className="chip"
+                    >
+                      {x.nama}{' '}
+                      <span className="harga font-semibold tabular-nums">
+                        +{ribuan(x.harga)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
 
-        <div role="group" aria-labelledby="label-jumlah">
-          <p id="label-jumlah" className="mb-2.5 text-[15px] font-bold">
-            Jumlah
-          </p>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Kurangi jumlah"
-              onClick={() => setJumlah((j) => Math.max(1, j - 1))}
-              className="langkah"
-            >
-              <IkonMinus className="h-6 w-6" />
-            </button>
-            <output
-              aria-live="polite"
-              className="w-16 text-center font-display text-4xl leading-none tabular-nums"
-            >
-              {jumlah}
-            </output>
-            <button
-              type="button"
-              aria-label="Tambah jumlah"
-              onClick={() => setJumlah((j) => Math.min(99, j + 1))}
-              className="langkah"
-            >
-              <IkonPlus className="h-6 w-6" />
-            </button>
+            <div className="contents lg:flex lg:flex-wrap lg:items-end lg:justify-between lg:gap-x-6 lg:gap-y-4 lg:border-t lg:border-[#ece6cc] lg:pt-6">
+              <div role="group" aria-labelledby="label-jumlah">
+                <p
+                  id="label-jumlah"
+                  className="mb-2.5 text-[15px] font-bold lg:text-base"
+                >
+                  Jumlah
+                </p>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    aria-label="Kurangi jumlah"
+                    onClick={() => setJumlah((j) => Math.max(1, j - 1))}
+                    className="langkah"
+                  >
+                    <IkonMinus className="h-6 w-6" />
+                  </button>
+                  <output
+                    aria-live="polite"
+                    className="w-16 text-center font-display text-4xl leading-none tabular-nums"
+                  >
+                    {jumlah}
+                  </output>
+                  <button
+                    type="button"
+                    aria-label="Tambah jumlah"
+                    onClick={() => setJumlah((j) => Math.min(99, j + 1))}
+                    className="langkah"
+                  >
+                    <IkonPlus className="h-6 w-6" />
+                  </button>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={tambahKePesanan}
+                className="tombol-kecil w-full lg:min-h-12 lg:w-auto lg:px-6 lg:text-[15px]"
+              >
+                + Tambah ke pesanan
+              </button>
+            </div>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={tambahKePesanan}
-          className="tombol-kecil w-full"
-        >
-          + Tambah ke pesanan
-        </button>
 
-        {keranjang.length > 0 && (
-          <section aria-labelledby="judul-pesanan">
-            <h2 id="judul-pesanan" className="mb-1 text-[15px] font-bold">
-              Pesanan ({keranjang.length} item)
-            </h2>
-            <ul className="daftar-struk">
-              {keranjang.map((b) => (
-                <li
-                  key={`${b.menu_id}-${b.topping_id ?? 0}`}
-                  className="flex items-center justify-between gap-3 py-3"
-                >
-                  <div className="min-w-0">
-                    <p className="leading-snug font-bold">{namaBaris(b)}</p>
-                    <p className="text-sm text-redup tabular-nums">
-                      {rupiah(satuanBaris(b))} × {b.jumlah} ={' '}
-                      {rupiah(satuanBaris(b) * b.jumlah)}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label={`Kurangi ${namaBaris(b)}`}
-                      onClick={() => ubahJumlahBaris(b, -1)}
-                      className="tombol-kecil w-10 px-0"
-                    >
-                      −
-                    </button>
-                    <span className="w-6 text-center font-bold tabular-nums">
-                      {b.jumlah}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={`Tambah ${namaBaris(b)}`}
-                      onClick={() => ubahJumlahBaris(b, 1)}
-                      className="tombol-kecil w-10 px-0"
-                    >
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={`Hapus ${namaBaris(b)} dari pesanan`}
-                      onClick={() => hapusBaris(b)}
-                      className="tombol-kecil tombol-bahaya w-10 px-0"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <div className="panel-desktop contents lg:sticky lg:top-8 lg:flex lg:flex-col lg:gap-5">
+          {keranjang.length > 0 ? (
+            <section aria-labelledby="judul-pesanan">
+              <h2
+                id="judul-pesanan"
+                className="mb-1 text-[15px] font-bold lg:mb-2 lg:text-base"
+              >
+                Pesanan ({keranjang.length} item)
+              </h2>
+              <ul className="daftar-struk lg:max-h-[38vh] lg:overflow-y-auto">
+                {keranjang.map((b) => (
+                  <li
+                    key={`${b.menu_id}-${b.topping_id ?? 0}`}
+                    className="flex items-center justify-between gap-3 py-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="leading-snug font-bold">{namaBaris(b)}</p>
+                      <p className="text-sm text-redup tabular-nums">
+                        {rupiah(satuanBaris(b))} × {b.jumlah} ={' '}
+                        {rupiah(satuanBaris(b) * b.jumlah)}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        aria-label={`Kurangi ${namaBaris(b)}`}
+                        onClick={() => ubahJumlahBaris(b, -1)}
+                        className="tombol-kecil w-10 px-0"
+                      >
+                        −
+                      </button>
+                      <span className="w-6 text-center font-bold tabular-nums">
+                        {b.jumlah}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`Tambah ${namaBaris(b)}`}
+                        onClick={() => ubahJumlahBaris(b, 1)}
+                        className="tombol-kecil w-10 px-0"
+                      >
+                        +
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Hapus ${namaBaris(b)} dari pesanan`}
+                        onClick={() => hapusBaris(b)}
+                        className="tombol-kecil tombol-bahaya w-10 px-0"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            <section className="hidden lg:block">
+              <h2 className="mb-3 text-base font-bold">Pesanan</h2>
+              <div className="rounded-xl border border-dashed border-[#d9d0ac] px-4 py-7 text-center">
+                <p className="font-semibold">Belum ada item</p>
+                <p className="mt-1 text-sm text-redup">
+                  Pilih menu di sebelah kiri, lalu tambahkan ke pesanan.
+                </p>
+              </div>
+            </section>
+          )}
 
-        <div className="sticky bottom-[84px] z-[5] -mx-4 -mb-5 space-y-4 rounded-b-[22px] border-t-2 border-dashed border-daun/30 bg-susu px-4 pt-4 pb-5">
-          <div className="flex items-end justify-between gap-4">
-            <div className="min-w-0">
-              <p className="text-[15px] font-bold">Total</p>
-              <p className="text-sm text-redup">{ringkas}</p>
+          <div className="sticky bottom-[84px] z-[5] -mx-4 -mb-5 space-y-4 rounded-b-[22px] border-t-2 border-dashed border-daun/30 bg-susu px-4 pt-4 pb-5 lg:static lg:z-auto lg:mx-0 lg:mb-0 lg:rounded-none lg:border-t lg:border-solid lg:border-[#ece6cc] lg:bg-transparent lg:px-0 lg:pb-0">
+            <div className="flex items-end justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[15px] font-bold">Total</p>
+                <p className="text-sm text-redup">{ringkas}</p>
+              </div>
+              <p className="font-display text-[34px] leading-none tabular-nums">
+                {rupiah(total)}
+              </p>
             </div>
-            <p className="font-display text-[34px] leading-none tabular-nums">
-              {rupiah(total)}
-            </p>
+
+            <button
+              type="submit"
+              disabled={sibuk}
+              className="tombol-utama w-full"
+            >
+              {sibuk ? 'Memproses...' : 'Simpan Penjualan'}
+            </button>
           </div>
 
-          <button
-            type="submit"
-            disabled={sibuk}
-            className="tombol-utama w-full"
-          >
-            {sibuk ? 'Memproses...' : 'Simpan Penjualan'}
-          </button>
+          <div className="hidden lg:block">
+            <Status tipe={status.tipe} pesan={status.pesan} />
+          </div>
         </div>
       </form>
 
-      <Status tipe={status.tipe} pesan={status.pesan} />
+      {status.tipe !== 'idle' && (
+        <div className="lg:hidden">
+          <Status tipe={status.tipe} pesan={status.pesan} />
+        </div>
+      )}
 
       <section aria-labelledby="judul-riwayat">
         <div className="struk-bungkus">
-          <div className="struk px-5 py-6">
-            <div className="text-center">
+          <div className="struk px-5 py-6 lg:px-7 lg:py-7">
+            <div className="text-center lg:text-left">
               <h2
                 id="judul-riwayat"
                 className="font-display text-2xl leading-none"
@@ -437,10 +472,10 @@ export default function Catat({ keranjang, setKeranjang }) {
                   return (
                     <li
                       key={r.id_transaksi}
-                      className="py-3.5 first:pt-0 last:pb-0"
+                      className="py-3.5 first:pt-0 last:pb-0 lg:flex lg:items-center lg:gap-6 lg:py-3.5 lg:first:pt-3.5 lg:last:pb-3.5"
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
+                      <div className="flex items-start justify-between gap-3 lg:contents">
+                        <div className="min-w-0 lg:flex-1">
                           <p
                             className={`leading-snug font-bold ${batal ? 'text-redup line-through' : ''}`}
                           >
@@ -460,14 +495,14 @@ export default function Catat({ keranjang, setKeranjang }) {
                           </div>
                         </div>
                         <p
-                          className={`shrink-0 font-bold tabular-nums ${batal ? 'text-redup line-through' : ''}`}
+                          className={`shrink-0 font-bold tabular-nums lg:w-32 lg:text-right ${batal ? 'text-redup line-through' : ''}`}
                         >
                           {rupiah(r.total)}
                         </p>
                       </div>
 
                       {mengedit ? (
-                        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                        <div className="mt-2.5 flex flex-wrap items-center gap-2 lg:mt-0 lg:w-[250px] lg:shrink-0 lg:justify-end">
                           <input
                             type="text"
                             inputMode="numeric"
@@ -496,7 +531,7 @@ export default function Catat({ keranjang, setKeranjang }) {
                           </button>
                         </div>
                       ) : (
-                        <div className="mt-2.5 flex flex-wrap gap-2">
+                        <div className="mt-2.5 flex flex-wrap gap-2 lg:mt-0 lg:w-[250px] lg:shrink-0 lg:justify-end">
                           {!batal && (
                             <>
                               <button

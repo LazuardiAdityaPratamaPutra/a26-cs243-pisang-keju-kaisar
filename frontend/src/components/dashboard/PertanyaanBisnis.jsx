@@ -67,7 +67,7 @@ export default function PertanyaanBisnis() {
           return (
             <div
               key={item.nomor}
-              className="overflow-hidden rounded-2xl border-2 border-tepi bg-white"
+              className="overflow-hidden rounded-2xl border-2 border-tepi bg-white lg:rounded-xl lg:border lg:border-[#e1d9b8]"
             >
               <button
                 type="button"
@@ -99,7 +99,7 @@ export default function PertanyaanBisnis() {
       </div>
 
       {/* Bagian 2: Rekomendasi bisnis */}
-      <div className="rounded-2xl border-2 border-daun-muda bg-[#e4f5e9] p-4">
+      <div className="rounded-2xl border-2 border-daun-muda bg-[#e4f5e9] p-4 lg:rounded-xl lg:border">
         <h3 className="font-display text-lg leading-tight text-daun">
           Rekomendasi
         </h3>

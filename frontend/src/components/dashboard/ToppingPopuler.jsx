@@ -12,7 +12,12 @@ export default function ToppingPopuler({ dari, sampai }) {
       : 'Jumlah transaksi per topping';
 
   return (
-    <KartuGrafik judul="Topping terpopuler" satuan={satuan} hasil={hasil}>
+    <KartuGrafik
+      judul="Topping terpopuler"
+      satuan={satuan}
+      hasil={hasil}
+      bentuk="daftar"
+    >
       {(d) => (
         <DaftarBatang
           warna="bg-madu"

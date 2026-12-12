@@ -1,5 +1,6 @@
 import { rupiah } from '../../api';
 import { angka } from '../../format';
+import { KerangkaRingkasan } from '../Kerangka';
 import {
   IkonKalender,
   IkonKotak,
@@ -28,22 +29,7 @@ function Kartu({ judul, nilai, catatan, Ikon, warna, lebar = '' }) {
 }
 
 export default function KartuRingkasan({ hasil }) {
-  if (hasil.status === 'memuat') {
-    return (
-      <div
-        role="status"
-        className="grid grid-cols-2 gap-4 lg:grid-cols-4"
-        aria-label="Memuat ringkasan"
-      >
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="nampan h-32 animate-pulse motion-reduce:animate-none"
-          />
-        ))}
-      </div>
-    );
-  }
+  if (hasil.status === 'memuat') return <KerangkaRingkasan />;
 
   if (hasil.status === 'gagal' || hasil.status === 'kosong') {
     return (

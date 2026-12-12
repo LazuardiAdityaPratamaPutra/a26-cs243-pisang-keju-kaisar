@@ -4,7 +4,7 @@ import { tanggalPanjang } from '../format';
 import { ambilPreview, ambilRekap, kirimRekap } from '../tutupHariApi';
 import GalatMuat from '../components/GalatMuat';
 import { IkonCek, IkonKunci, IkonNaik, IkonTurun } from '../components/Ikon';
-import Memuat from '../components/Memuat';
+import { KerangkaTutupHari } from '../components/Kerangka';
 import Status from '../components/Status';
 
 const UANG_MAKSIMAL = 100000000;
@@ -150,15 +150,15 @@ export default function TutupHari({ onLihatRiwayat }) {
     }
   }
 
-  if (memuat) return <Memuat />;
+  if (memuat) return <KerangkaTutupHari />;
   if (galatMuat) return <GalatMuat pesan={galatMuat} onCoba={cobaLagi} />;
 
   const sibuk = status.tipe === 'loading';
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-8 lg:space-y-0">
       {preview.sudah_ditutup && (
-        <p className="flex items-start gap-3 rounded-2xl border-2 border-madu bg-[#fff0cf] p-3.5 text-[15px] font-semibold text-[#6b4300]">
+        <p className="flex items-start gap-3 rounded-2xl border-2 border-madu bg-[#fff0cf] p-3.5 text-[15px] font-semibold text-[#6b4300] lg:col-span-2 lg:rounded-xl lg:border">
           <IkonKunci className="mt-0.5 h-5 w-5 shrink-0" />
           <span>
             Hari ini sudah ditutup. Menyimpan lagi akan menimpa rekap
@@ -169,8 +169,8 @@ export default function TutupHari({ onLihatRiwayat }) {
 
       <section aria-labelledby="judul-struk">
         <div className="struk-bungkus">
-          <div className="struk px-5 py-6">
-            <div className="text-center">
+          <div className="struk px-5 py-6 lg:px-8 lg:py-8">
+            <div className="text-center lg:text-left">
               <h2
                 id="judul-struk"
                 className="font-display text-2xl leading-none"
@@ -229,60 +229,66 @@ export default function TutupHari({ onLihatRiwayat }) {
         </div>
       </section>
 
-      <form onSubmit={simpan} className="nampan space-y-5 p-4 pb-5">
-        <label className="block">
-          <span className="text-[15px] font-bold">Uang hasil hitungan</span>
-          <span className="mt-2 flex overflow-hidden rounded-2xl border-2 border-daun bg-white focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-madu">
-            <span className="grid place-items-center bg-pisang px-4 font-display text-2xl">
-              Rp
+      <div className="space-y-8 lg:sticky lg:top-8 lg:space-y-6">
+        <form onSubmit={simpan} className="nampan space-y-5 p-4 pb-5 lg:p-6">
+          <label className="block">
+            <span className="text-[15px] font-bold">Uang hasil hitungan</span>
+            <span className="mt-2 flex overflow-hidden rounded-2xl border-2 border-daun bg-white focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-madu">
+              <span className="grid place-items-center bg-pisang px-4 font-display text-2xl">
+                Rp
+              </span>
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={9}
+                value={uang}
+                onChange={(e) =>
+                  setUang(
+                    e.target.value.replace(/\D/g, '').replace(/^0+(?=\d)/, ''),
+                  )
+                }
+                placeholder="contoh: 250000"
+                className="min-w-0 flex-1 bg-transparent px-4 py-3.5 font-display text-3xl tabular-nums outline-none placeholder:font-sans placeholder:text-base placeholder:text-redup/60"
+              />
             </span>
+            {uang !== '' && (
+              <span className="mt-1.5 block text-sm font-semibold text-redup tabular-nums">
+                {rupiah(uang)}
+              </span>
+            )}
+          </label>
+
+          <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-tepi bg-white px-4 py-3">
+            <span className="font-semibold">Hari ini hujan</span>
             <input
-              type="text"
-              inputMode="numeric"
-              maxLength={9}
-              value={uang}
-              onChange={(e) =>
-                setUang(
-                  e.target.value.replace(/\D/g, '').replace(/^0+(?=\d)/, ''),
-                )
-              }
-              placeholder="contoh: 250000"
-              className="min-w-0 flex-1 bg-transparent px-4 py-3.5 font-display text-3xl tabular-nums outline-none placeholder:font-sans placeholder:text-base placeholder:text-redup/60"
+              type="checkbox"
+              className="peer sr-only"
+              checked={hujan}
+              onChange={(e) => setHujan(e.target.checked)}
             />
-          </span>
-          {uang !== '' && (
-            <span className="mt-1.5 block text-sm font-semibold text-redup tabular-nums">
-              {rupiah(uang)}
-            </span>
-          )}
-        </label>
+            <span
+              aria-hidden="true"
+              className="relative h-8 w-14 shrink-0 rounded-full border-2 border-daun bg-pisang-muda transition-colors peer-checked:bg-daun-muda peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-madu after:absolute after:top-1/2 after:left-0.5 after:h-5 after:w-5 after:-translate-y-1/2 after:rounded-full after:bg-daun after:transition-transform after:content-[''] peer-checked:after:translate-x-7 peer-checked:after:bg-white"
+            />
+          </label>
 
-        <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-tepi bg-white px-4 py-3">
-          <span className="font-semibold">Hari ini hujan</span>
-          <input
-            type="checkbox"
-            className="peer sr-only"
-            checked={hujan}
-            onChange={(e) => setHujan(e.target.checked)}
-          />
-          <span
-            aria-hidden="true"
-            className="relative h-8 w-14 shrink-0 rounded-full border-2 border-daun bg-pisang-muda transition-colors peer-checked:bg-daun-muda peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-madu after:absolute after:top-1/2 after:left-0.5 after:h-5 after:w-5 after:-translate-y-1/2 after:rounded-full after:bg-daun after:transition-transform after:content-[''] peer-checked:after:translate-x-7 peer-checked:after:bg-white"
-          />
-        </label>
+          <button
+            type="submit"
+            disabled={sibuk}
+            className="tombol-utama w-full"
+          >
+            {sibuk
+              ? 'Memproses...'
+              : preview.sudah_ditutup
+                ? 'Perbarui Rekap'
+                : 'Tutup Hari & Simpan Rekap'}
+          </button>
+        </form>
 
-        <button type="submit" disabled={sibuk} className="tombol-utama w-full">
-          {sibuk
-            ? 'Memproses...'
-            : preview.sudah_ditutup
-              ? 'Perbarui Rekap'
-              : 'Tutup Hari & Simpan Rekap'}
-        </button>
-      </form>
+        <Status tipe={status.tipe} pesan={status.pesan} />
 
-      <Status tipe={status.tipe} pesan={status.pesan} />
-
-      {rekap && <Hasil rekap={rekap} onLihatRiwayat={onLihatRiwayat} />}
+        {rekap && <Hasil rekap={rekap} onLihatRiwayat={onLihatRiwayat} />}
+      </div>
     </div>
   );
 }

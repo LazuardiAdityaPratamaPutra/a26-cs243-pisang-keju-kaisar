@@ -36,6 +36,7 @@ export default function MenuTerlaris({ dari, sampai }) {
       satuan={urut === 'porsi' ? 'Urut porsi terjual' : 'Urut omzet (Rp)'}
       aksi={aksi}
       hasil={hasil}
+      bentuk="daftar"
     >
       {(menu) => (
         <DaftarBatang

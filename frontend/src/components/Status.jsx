@@ -22,7 +22,7 @@ export default function Status({ tipe, pesan }) {
     <p
       key={`${tipe}-${pesan}`}
       role="status"
-      className={`muncul flex items-start gap-3 rounded-2xl border-2 p-3.5 text-[15px] font-semibold shadow-[0_3px_0_rgba(0,0,0,0.08)] ${kotak[tipe]}`}
+      className={`muncul flex items-start gap-3 rounded-2xl border-2 p-3.5 text-[15px] font-semibold shadow-[0_3px_0_rgba(0,0,0,0.08)] lg:rounded-xl lg:border lg:shadow-none ${kotak[tipe]}`}
     >
       {ikon}
       <span>{pesan}</span>
