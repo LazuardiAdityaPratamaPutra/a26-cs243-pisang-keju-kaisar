@@ -1,7 +1,6 @@
 import Joi from 'joi';
 import { InvariantError } from '../../../exceptions/index.js';
 
-// Format YYYY-MM-DD dan benar-benar ada di kalender (2026-02-30 ditolak)
 function tanggalNyata(nilai, helpers) {
   const d = new Date(`${nilai}T00:00:00Z`);
   const bentukBenar = /^\d{4}-\d{2}-\d{2}$/.test(nilai);

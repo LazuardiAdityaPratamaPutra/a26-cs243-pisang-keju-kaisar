@@ -11,4 +11,6 @@ router.get(
   controller.prediksiOmzet,
 );
 
+router.get('/forecast/default', controller.perkiraanDefault);
+
 export default router;

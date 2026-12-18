@@ -1,11 +1,5 @@
 import { pool } from '../../../db.js';
 
-// Catatan teknis (node-pg):
-// - kolom DATE harus diubah dengan to_char, kalau tidak JS menggeser tanggalnya
-// - SUM/COUNT menghasilkan bigint, AVG menghasilkan numeric: keduanya dibaca
-//   sebagai string, jadi selalu di-cast ke ::int atau ::float8
-
-// Rentang seluruh data (dipakai bila dari/sampai tidak diisi)
 export async function ambilRentangData() {
   const r = await pool.query(
     `SELECT

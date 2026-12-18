@@ -7,11 +7,9 @@ import * as repo from './repositories/chatbot-repositories.js';
 import { MAKS_RIWAYAT } from './validator/schema.js';
 
 const MODEL_BAWAAN = 'gemini-3.8-flash';
-const MAKS_PUTARAN = 6; // batas bolak-balik model <-> tool dalam satu pertanyaan
-const MAKS_HARI_TREN = 62; // tren harian dibatasi sekitar dua bulan
+const MAKS_PUTARAN = 6; 
+const MAKS_HARI_TREN = 62; 
 const BATAS_WAKTU_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 45000;
-
-// ---------------------------------------------------------------- tool
 
 const tanggal = (deskripsi) => ({
   type: Type.STRING,
@@ -144,7 +142,6 @@ async function tentukanPeriode({ tanggalMulai, tanggalAkhir }) {
   return { dari, sampai };
 }
 
-// Pola yang sama untuk tool yang hanya butuh periode lalu satu query
 async function denganPeriode(args, ambil, { maksHari } = {}) {
   const p = await tentukanPeriode(args);
   if (p.galat) return { galat: p.galat };
@@ -221,7 +218,6 @@ async function jalankanTool(nama, args) {
   }
 }
 
-// ------------------------------------------------------------ percakapan
 
 function buatInstruksi(hariIni, penuh) {
   return `Kamu adalah asisten pembukuan UMKM Pisang Keju Kaisar.
@@ -250,10 +246,8 @@ function ambilKlien() {
   return klien;
 }
 
-// Paket gratis Gemini punya batas permintaan per hari per model
 const kuotaHarianHabis = (err) => /PerDay|per day/i.test(String(err?.message));
 
-// Tanpa batas ini, koneksi ke Google yang macet membuat chat menggantung selamanya
 function denganBatasWaktu(janji, ms) {
   let pewaktu;
   const habis = new Promise((_, tolak) => {
@@ -268,7 +262,6 @@ function denganBatasWaktu(janji, ms) {
 
 const tidur = (ms) => new Promise((selesai) => setTimeout(selesai, ms));
 
-// Gemini kadang sibuk (503) atau membatasi permintaan (429): coba lagi dengan jeda
 async function buatKonten(ai, params, maksUlang = 3) {
   for (let percobaan = 0; ; percobaan += 1) {
     try {
@@ -282,7 +275,6 @@ async function buatKonten(ai, params, maksUlang = 3) {
       return hasil;
     } catch (err) {
       const status = err?.status ?? err?.error?.code;
-      // Kuota harian habis tidak akan pulih dalam hitungan detik: jangan diulang
       const bisaUlang =
         status === 503 || (status === 429 && !kuotaHarianHabis(err));
       if (!bisaUlang || percobaan >= maksUlang) throw err;
@@ -315,7 +307,6 @@ function jadikanServerError(err) {
   return new ServerError('Asisten sedang sibuk. Coba lagi sebentar.');
 }
 
-// `ai` bisa diganti saat pengujian
 export async function jalankanObrolan(prompt, riwayat, ai = ambilKlien()) {
   try {
     const [hariIni, penuh] = await Promise.all([
@@ -369,8 +360,6 @@ export async function jalankanObrolan(prompt, riwayat, ai = ambilKlien()) {
         'Maaf, saya belum bisa menjawab itu. Coba tanyakan dengan kalimat yang lebih sederhana.';
     }
 
-    // Riwayat yang disimpan hanya tanya-jawab berupa teks (tanpa data tool),
-    // supaya ringkas dan data selalu diambil segar dari database.
     return {
       reply,
       history: [
@@ -384,4 +373,4 @@ export async function jalankanObrolan(prompt, riwayat, ai = ambilKlien()) {
   }
 }
 
-export { jalankanTool }; // dipakai pengujian
+export { jalankanTool }; 

@@ -141,7 +141,6 @@ export function KerangkaTutupHari() {
   );
 }
 
-
 export function KerangkaRingkasan() {
   return (
     <Pembungkus className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -196,6 +195,40 @@ export function KerangkaGrafik({ bentuk = 'batang' }) {
           style={{ height: `${tinggi}%` }}
         />
       ))}
+    </Pembungkus>
+  );
+}
+export function KerangkaPerkiraan() {
+  return (
+    <Pembungkus className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+      <div className="min-w-0 space-y-4">
+        <Balok className="h-52 rounded-[22px] lg:rounded-2xl" />
+        <div className="nampan p-4">
+          <Balok className="mb-4 h-5 w-32" />
+          <div className="flex h-56 items-end gap-1.5 sm:gap-3">
+            {[60, 95, 85, 82, 88, 90, 75].map((tinggi, i) => (
+              <Balok
+                key={i}
+                className="flex-1 rounded-t-lg rounded-b-none"
+                style={{ height: `${tinggi}%` }}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="nampan space-y-3 p-4">
+          <Balok className="h-5 w-36" />
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="flex items-center justify-between gap-3">
+              <Balok className="h-4 w-28" />
+              <Balok className="h-4 w-24" />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="hidden space-y-4 lg:block">
+        <Balok className="h-48 rounded-2xl" />
+        <Balok className="h-32 rounded-2xl" />
+      </div>
     </Pembungkus>
   );
 }

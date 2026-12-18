@@ -6,6 +6,7 @@ import HujanBanding from '../components/dashboard/HujanBanding';
 import JamRamai from '../components/dashboard/JamRamai';
 import KartuRingkasan from '../components/dashboard/KartuRingkasan';
 import MenuTerlaris from '../components/dashboard/MenuTerlaris';
+import PerkiraanOmzet from '../components/dashboard/PerkiraanOmzet';
 import PertanyaanBisnis from '../components/dashboard/PertanyaanBisnis';
 import ToppingPopuler from '../components/dashboard/ToppingPopuler';
 import TrenHarian from '../components/dashboard/TrenHarian';
@@ -62,6 +63,8 @@ export default function Dashboard() {
           <KartuRingkasan hasil={ringkasan} />
           <TrenHarian {...filter} />
           <TrenMingguan {...filter} />
+
+          <PerkiraanOmzet />
 
           <div className="grid gap-6 lg:grid-cols-2">
             <MenuTerlaris {...filter} />

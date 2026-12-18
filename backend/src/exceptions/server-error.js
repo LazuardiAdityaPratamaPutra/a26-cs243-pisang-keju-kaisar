@@ -1,4 +1,3 @@
-// 500: kesalahan di server (database mati, bug, dst.)
 class ServerError extends Error {
   constructor(pesan = 'Terjadi kesalahan di server.') {
     super(pesan);
