@@ -1,5 +1,6 @@
 import tangani from '../../../utils/tangani.js';
 import { ramalOmzet } from '../forecast-service.js';
+import { ambilPerkiraan7Hari } from '../perkiraan-service.js';
 
 export const prediksiOmzet = tangani(
   'Gagal membuat prediksi. Coba lagi.',
@@ -12,5 +13,12 @@ export const prediksiOmzet = tangani(
       });
     }
     res.json({ data, label: 'Prediksi model' });
+  },
+);
+
+export const perkiraanDefault = tangani(
+  'Gagal mengambil perkiraan. Coba lagi.',
+  async (req, res) => {
+    res.json({ data: await ambilPerkiraan7Hari(), label: 'Estimasi' });
   },
 );

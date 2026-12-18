@@ -1,7 +1,5 @@
 import { pool } from '../../../db.js';
 
-// Rekap harian + selisih kas pada rentang tanggal (dipakai tool chatbot).
-// Dibatasi 100 baris supaya jawaban tidak terlalu panjang untuk model.
 export async function ambilRekapHarian(dari, sampai, hanyaSelisih) {
   const r = await pool.query(
     `SELECT to_char(tanggal, 'YYYY-MM-DD') AS tanggal,

@@ -18,13 +18,11 @@ async function tentukanPeriode(query) {
   return { dari, sampai };
 }
 
-// Pembungkus bersama: hitung periode, ambil data, bentuk amplop respons
 function buatHandler(pesanGagal, ambilData, kosong) {
   return tangani(pesanGagal, async (req, res) => {
     const query = req.valid.query;
     const periode = await tentukanPeriode(query);
 
-    // Belum ada data sama sekali di database
     if (!periode.dari || !periode.sampai) {
       return res.json({
         data: [],

@@ -4,7 +4,7 @@ import * as repo from './repositories/forecast-repositories.js';
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000';
 const BATAS_WAKTU_MS = 15000;
-const JUMLAH_RIWAYAT = 45; // hari terakhir yang dikirim ke model
+const JUMLAH_RIWAYAT = 45; 
 const NAMA_HARI = [
   'Minggu',
   'Senin',
@@ -43,10 +43,6 @@ async function panggilModel(rows) {
   return json;
 }
 
-// Meramal omzet `hari` hari ke depan, dihitung dari hari terakhir yang ada di
-// rekap_harian. Model memakai nilai kemarin (lag) sebagai bahan, jadi hasil
-// ramalan hari ke-1 dipakai lagi untuk meramal hari ke-2, dan seterusnya.
-// Makin jauh harinya, makin kasar hasilnya.
 export async function ramalOmzet(hari) {
   const riwayat = await repo.ambilRiwayatRekap(JUMLAH_RIWAYAT);
   if (riwayat.length === 0) return null;
@@ -58,7 +54,6 @@ export async function ramalOmzet(hari) {
 
   for (let i = 1; i <= hari; i += 1) {
     const tanggal = geserHari(terakhir.tanggal, i);
-    // total_sistem null: nilai hari yang diramal tidak boleh ikut jadi bahan
     baris.push({
       tanggal,
       total_sistem: null,
@@ -72,7 +67,6 @@ export async function ramalOmzet(hari) {
     info = ml;
     const estimasi = ml.predictions[ml.predictions.length - 1].estimasi_nilai;
 
-    // Hasil ramalan jadi "kemarin" bagi hari berikutnya
     baris[baris.length - 1].total_sistem = estimasi;
     hasil.push({ tanggal, hari: namaHari(tanggal), estimasi_omzet: estimasi });
   }

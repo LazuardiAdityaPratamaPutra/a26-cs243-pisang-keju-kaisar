@@ -2,9 +2,7 @@ import Joi from 'joi';
 import { InvariantError } from '../../../exceptions/index.js';
 
 export const MAKS_PROMPT = 500;
-export const MAKS_RIWAYAT = 20; // 10 tanya-jawab terakhir
-
-// Riwayat hanya boleh berisi teks tanya-jawab (satu bagian teks per giliran)
+export const MAKS_RIWAYAT = 20; 
 const giliran = Joi.object({
   role: Joi.string().valid('user', 'model').required(),
   parts: Joi.array()

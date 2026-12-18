@@ -27,7 +27,6 @@ export async function ambilHargaTopping(ids) {
   return new Map(r.rows.map((x) => [x.id, x.harga]));
 }
 
-// Tanggal dan jam dihitung di database dengan zona waktu WIB
 export async function simpanPesanan(baris) {
   const client = await pool.connect();
   try {
