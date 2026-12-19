@@ -6,9 +6,9 @@ import { MAKS_HARI, ramalOmzet } from '../forecast/forecast-service.js';
 import * as repo from './repositories/chatbot-repositories.js';
 import { MAKS_RIWAYAT } from './validator/schema.js';
 
-const MODEL_BAWAAN = 'gemini-2.5-flash';
-const MAKS_PUTARAN = 6; 
-const MAKS_HARI_TREN = 62; 
+const MODEL_BAWAAN = 'gemini-3.5-flash-lite';
+const MAKS_PUTARAN = 6;
+const MAKS_HARI_TREN = 62;
 const BATAS_WAKTU_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 45000;
 
 const tanggal = (deskripsi) => ({
@@ -218,7 +218,6 @@ async function jalankanTool(nama, args) {
   }
 }
 
-
 function buatInstruksi(hariIni, penuh) {
   return `Kamu adalah asisten pembukuan UMKM Pisang Keju Kaisar.
 Hari ini ${hariIni} (WIB). Data penjualan yang tersedia: ${penuh.dari ?? '-'} sampai ${penuh.sampai ?? '-'}.
@@ -382,4 +381,4 @@ export async function jalankanObrolan(prompt, riwayat, ai = ambilKlien()) {
   }
 }
 
-export { jalankanTool }; 
+export { jalankanTool };
