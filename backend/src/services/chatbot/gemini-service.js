@@ -6,7 +6,7 @@ import { MAKS_HARI, ramalOmzet } from '../forecast/forecast-service.js';
 import * as repo from './repositories/chatbot-repositories.js';
 import { MAKS_RIWAYAT } from './validator/schema.js';
 
-const MODEL_BAWAAN = 'gemini-3.8-flash';
+const MODEL_BAWAAN = 'gemini-2.5-flash';
 const MAKS_PUTARAN = 6; 
 const MAKS_HARI_TREN = 62; 
 const BATAS_WAKTU_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 45000;
@@ -285,7 +285,11 @@ async function buatKonten(ai, params, maksUlang = 3) {
 
 function jadikanServerError(err) {
   if (err instanceof ServerError) return err;
-  console.error('Gemini gagal:', err?.message ?? err);
+  console.error('Gemini gagal:', {
+    status: err?.status ?? err?.error?.code,
+    message: err?.message,
+    details: err?.error ?? err?.cause,
+  });
   const status = err?.status ?? err?.error?.code;
   if (status === 'TIMEOUT') {
     return new ServerError(
@@ -299,9 +303,14 @@ function jadikanServerError(err) {
         : 'Terlalu banyak permintaan ke Gemini. Tunggu sebentar lalu coba lagi.',
     );
   }
-  if (status === 400 || status === 401 || status === 403 || status === 404) {
+  if (status === 401 || status === 403) {
     return new ServerError(
-      'Asisten tidak dapat diakses. Periksa GEMINI_API_KEY dan GEMINI_MODEL di backend.',
+      'API key Gemini ditolak (401/403). Periksa GEMINI_API_KEY dan akses project.',
+    );
+  }
+  if (status === 400 || status === 404) {
+    return new ServerError(
+      `Model atau format request Gemini tidak valid (${status}). Periksa GEMINI_MODEL.`,
     );
   }
   return new ServerError('Asisten sedang sibuk. Coba lagi sebentar.');
