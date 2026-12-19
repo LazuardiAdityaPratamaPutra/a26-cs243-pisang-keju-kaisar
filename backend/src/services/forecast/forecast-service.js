@@ -4,7 +4,7 @@ import * as repo from './repositories/forecast-repositories.js';
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000';
 const BATAS_WAKTU_MS = 15000;
-const JUMLAH_RIWAYAT = 45; 
+const JUMLAH_RIWAYAT = 45;
 const NAMA_HARI = [
   'Minggu',
   'Senin',
@@ -43,24 +43,30 @@ async function panggilModel(rows) {
   return json;
 }
 
-export async function ramalOmzet(hari) {
+export async function ramalOmzet(hari, kondisi = []) {
   const riwayat = await repo.ambilRiwayatRekap(JUMLAH_RIWAYAT);
   if (riwayat.length === 0) return null;
 
   const terakhir = riwayat[riwayat.length - 1];
   const baris = [...riwayat];
+  const kondisiPerHari = new Map(kondisi.map((k) => [k.hari_ke, k]));
   const hasil = [];
   let info = {};
 
   for (let i = 1; i <= hari; i += 1) {
     const tanggal = geserHari(terakhir.tanggal, i);
+    const k = kondisiPerHari.get(i);
+    const hujan = k?.hari_hujan ?? false;
+    const liburKuliah = k?.libur_kuliah ?? terakhir.libur_kuliah;
+    const tutup = k?.tutup ?? false;
+
     baris.push({
       tanggal,
       total_sistem: null,
-      hari_hujan: false,
-      libur_kuliah: terakhir.libur_kuliah,
-      status_data: 'lengkap',
-      status_tutup: false,
+      hari_hujan: hujan,
+      libur_kuliah: liburKuliah,
+      status_data: tutup ? 'tutup' : 'lengkap',
+      status_tutup: tutup,
     });
 
     const ml = await panggilModel(baris);
@@ -68,8 +74,17 @@ export async function ramalOmzet(hari) {
     const estimasi = ml.predictions[ml.predictions.length - 1].estimasi_nilai;
 
     baris[baris.length - 1].total_sistem = estimasi;
-    hasil.push({ tanggal, hari: namaHari(tanggal), estimasi_omzet: estimasi });
+    hasil.push({
+      tanggal,
+      hari: namaHari(tanggal),
+      estimasi_omzet: estimasi,
+      hujan,
+      libur_kuliah: liburKuliah,
+      tutup,
+    });
   }
+
+  const ada = (kunci) => hasil.some((h) => h[kunci]);
 
   return {
     data_terakhir: terakhir.tanggal,
@@ -79,13 +94,36 @@ export async function ramalOmzet(hari) {
       ? Math.round(info.test_metrics.mae)
       : null,
     asumsi: [
-      'Tidak hujan',
-      terakhir.libur_kuliah
-        ? 'Masih masa libur kuliah'
-        : 'Bukan masa libur kuliah',
-      'Toko buka setiap hari',
+      ada('hujan') ? 'Ada hari hujan' : 'Tidak hujan',
+      ada('libur_kuliah') ? 'Ada hari libur kuliah' : 'Bukan masa libur kuliah',
+      ada('tutup') ? 'Ada hari gerai tutup' : 'Toko buka setiap hari',
     ],
     total_estimasi: Math.round(hasil.reduce((j, h) => j + h.estimasi_omzet, 0)),
     prediksi: hasil,
+  };
+}
+
+// Bentuk keluaran disamakan dengan perkiraan-service.js agar panel
+// "Perkiraan omzet 7 hari" di dashboard bisa memakainya tanpa diubah.
+export async function ramalSkenario(hari, kondisi) {
+  const d = await ramalOmzet(hari, kondisi);
+  if (!d) return null;
+
+  return {
+    label: 'Estimasi',
+    keterangan: 'Data contoh',
+    model: d.model,
+    versi: null,
+    data_terakhir: d.data_terakhir,
+    sumber_data: null,
+    total: d.total_estimasi,
+    prediksi: d.prediksi.map((p) => ({
+      tanggal: p.tanggal,
+      hari: p.hari,
+      omzet: p.estimasi_omzet,
+      hujan: p.hujan,
+      libur_kuliah: p.libur_kuliah,
+      tutup: p.tutup,
+    })),
   };
 }

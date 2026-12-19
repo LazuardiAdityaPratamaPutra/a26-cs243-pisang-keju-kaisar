@@ -5,6 +5,7 @@ import { ambilPreview, ambilRekap, kirimRekap } from '../tutupHariApi';
 import GalatMuat from '../components/GalatMuat';
 import { IkonCek, IkonKunci, IkonNaik, IkonTurun } from '../components/Ikon';
 import { KerangkaTutupHari } from '../components/Kerangka';
+import Saklar from '../components/Saklar';
 import Status from '../components/Status';
 
 const UANG_MAKSIMAL = 100000000;
@@ -73,6 +74,7 @@ export default function TutupHari({ onLihatRiwayat }) {
   const [percobaan, setPercobaan] = useState(0);
   const [uang, setUang] = useState('');
   const [hujan, setHujan] = useState(false);
+  const [liburMahasiswa, setLiburMahasiswa] = useState(false);
   const [status, setStatus] = useState({ tipe: 'idle', pesan: '' });
 
   useEffect(() => {
@@ -89,6 +91,7 @@ export default function TutupHari({ onLihatRiwayat }) {
           if (dibatalkan) return;
           setRekap(r.data);
           setHujan(r.data.hari_hujan === true);
+          setLiburMahasiswa(r.data.libur_kuliah === true);
         } else {
           setRekap(null);
         }
@@ -141,6 +144,7 @@ export default function TutupHari({ onLihatRiwayat }) {
         tanggal: preview.tanggal,
         uang_hitungan: angka,
         hari_hujan: hujan,
+        libur_kuliah: liburMahasiswa,
       });
       setRekap(hasil.data);
       setPreview((p) => ({ ...p, sudah_ditutup: true }));
@@ -258,19 +262,18 @@ export default function TutupHari({ onLihatRiwayat }) {
             )}
           </label>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-tepi bg-white px-4 py-3">
-            <span className="font-semibold">Hari ini hujan</span>
-            <input
-              type="checkbox"
-              className="peer sr-only"
+          <div className="space-y-3">
+            <Saklar
+              label="Hari ini hujan"
               checked={hujan}
-              onChange={(e) => setHujan(e.target.checked)}
+              onChange={setHujan}
             />
-            <span
-              aria-hidden="true"
-              className="relative h-8 w-14 shrink-0 rounded-full border-2 border-daun bg-pisang-muda transition-colors peer-checked:bg-daun-muda peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-madu after:absolute after:top-1/2 after:left-0.5 after:h-5 after:w-5 after:-translate-y-1/2 after:rounded-full after:bg-daun after:transition-transform after:content-[''] peer-checked:after:translate-x-7 peer-checked:after:bg-white"
+            <Saklar
+              label="Hari ini libur kuliah"
+              checked={liburMahasiswa}
+              onChange={setLiburMahasiswa}
             />
-          </label>
+          </div>
 
           <button
             type="submit"

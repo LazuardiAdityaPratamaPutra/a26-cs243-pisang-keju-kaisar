@@ -33,6 +33,7 @@ export const tutupHari = tangani(
       tanggal,
       uang_hitungan: uang,
       hari_hujan: hariHujan,
+      libur_kuliah: liburKuliah,
     } = req.valid.body;
 
     const hariIni = await hariIniWIB();
@@ -53,6 +54,7 @@ export const tutupHari = tangani(
       selisih,
       statusTutup: selisih === 0 ? 'Sesuai' : 'Selisih',
       hujan: hariHujan === true,
+      liburKuliah: liburKuliah === true,
     });
 
     res.json({ pesan: 'Rekap tersimpan.', data });

@@ -1,7 +1,7 @@
 import Joi from 'joi';
 import { InvariantError } from '../../../exceptions/index.js';
 
-export const UANG_MAKSIMAL = 100_000_000; 
+export const UANG_MAKSIMAL = 100_000_000;
 
 const PESAN_TANGGAL =
   'Tanggal tidak valid. Gunakan format TTTT-BB-HH, contoh 2026-11-22.';
@@ -50,4 +50,7 @@ export const tutupHariSchema = Joi.object({
   hari_hujan: Joi.boolean()
     .strict()
     .messages({ '*': 'Penanda hari hujan harus true atau false.' }),
+  libur_kuliah: Joi.boolean()
+    .strict()
+    .messages({ '*': 'Penanda libur kuliah harus true atau false.' }),
 });

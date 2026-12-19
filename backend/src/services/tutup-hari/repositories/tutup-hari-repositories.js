@@ -42,20 +42,23 @@ export async function simpanRekap({
   selisih,
   statusTutup,
   hujan,
+  liburKuliah,
 }) {
   const r = await pool.query(
     `INSERT INTO rekap_harian
-       (tanggal, total_sistem, uang_hitungan, selisih, status_tutup, hari_hujan)
-     VALUES ($1, $2, $3, $4, $5, $6)
+       (tanggal, total_sistem, uang_hitungan, selisih, status_tutup, hari_hujan,
+        libur_kuliah)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
      ON CONFLICT (tanggal) DO UPDATE SET
        total_sistem = EXCLUDED.total_sistem,
        uang_hitungan = EXCLUDED.uang_hitungan,
        selisih = EXCLUDED.selisih,
        status_tutup = EXCLUDED.status_tutup,
-       hari_hujan = EXCLUDED.hari_hujan
+       hari_hujan = EXCLUDED.hari_hujan,
+       libur_kuliah = EXCLUDED.libur_kuliah
      RETURNING to_char(tanggal, 'YYYY-MM-DD') AS tanggal, total_sistem,
-               uang_hitungan, selisih, status_tutup, hari_hujan`,
-    [tanggal, totalSistem, uang, selisih, statusTutup, hujan],
+               uang_hitungan, selisih, status_tutup, hari_hujan, libur_kuliah`,
+    [tanggal, totalSistem, uang, selisih, statusTutup, hujan, liburKuliah],
   );
   return r.rows[0];
 }
@@ -63,7 +66,7 @@ export async function simpanRekap({
 export async function ambilRekap(tanggal) {
   const r = await pool.query(
     `SELECT to_char(tanggal, 'YYYY-MM-DD') AS tanggal, total_sistem,
-    uang_hitungan, selisih, status_tutup, hari_hujan
+    uang_hitungan, selisih, status_tutup, hari_hujan, libur_kuliah
      FROM rekap_harian
      WHERE tanggal = $1`,
     [tanggal],

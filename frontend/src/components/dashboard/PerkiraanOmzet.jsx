@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { rupiah } from '../../api';
 import { tanggalPendek, tanggalSingkat } from '../../format';
 import { usePerkiraan } from '../../hooks/usePerkiraan';
+import { useSkenario } from '../../hooks/useSkenario';
 import { IkonPeringatan } from '../Ikon';
 import { KerangkaPerkiraan } from '../Kerangka';
 
@@ -199,6 +201,13 @@ function Rincian({ prediksi, tertinggi }) {
                   <span className="block text-[13px] font-normal text-redup sm:hidden">
                     {p.hari}
                   </span>
+                  {(p.hujan || p.libur_kuliah || p.tutup) && (
+                    <span className="mt-1.5 flex flex-wrap gap-1 md:hidden">
+                      {p.hujan && <Chip nada="biru">Hujan</Chip>}
+                      {p.libur_kuliah && <Chip nada="biru">Libur kuliah</Chip>}
+                      {p.tutup && <Chip nada="netral">Gerai tutup</Chip>}
+                    </span>
+                  )}
                 </td>
                 <td className="hidden py-2.5 pr-3 sm:table-cell">{p.hari}</td>
                 <td className="hidden py-2.5 pr-3 md:table-cell">
@@ -291,7 +300,118 @@ function Samping({ data }) {
   );
 }
 
-function Isi({ data }) {
+function PilihKondisi({ label, checked, onChange }) {
+  return (
+    <label className="cursor-pointer">
+      <input
+        type="checkbox"
+        className="peer sr-only"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+      />
+      <span className="inline-block rounded-full border-2 border-tepi bg-white px-3 py-1.5 text-[13px] font-bold transition-colors peer-checked:border-daun peer-checked:bg-daun-muda peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-madu">
+        {label}
+      </span>
+    </label>
+  );
+}
+
+const kondisiDari = (prediksi) =>
+  prediksi.map((p) => ({
+    hari_hujan: Boolean(p.hujan),
+    libur_kuliah: Boolean(p.libur_kuliah),
+    tutup: Boolean(p.tutup),
+  }));
+
+function AturKondisi({ dasar, tampil, skenario }) {
+  const [kondisi, setKondisi] = useState(() => kondisiDari(dasar.prediksi));
+  const sibuk = skenario.status === 'memuat';
+
+  const ubah = (i, kunci) => (nilai) =>
+    setKondisi((daftar) =>
+      daftar.map((k, n) => (n === i ? { ...k, [kunci]: nilai } : k)),
+    );
+
+  function hitung() {
+    skenario.hitung(kondisi.map((k, i) => ({ hari_ke: i + 1, ...k })));
+  }
+
+  function kembali() {
+    setKondisi(kondisiDari(dasar.prediksi));
+    skenario.reset();
+  }
+
+  return (
+    <details className="nampan p-4" open={skenario.status !== 'diam'}>
+      <summary className="cursor-pointer font-display text-xl leading-tight">
+        Atur kondisi 7 hari ke depan
+      </summary>
+      <p className="mt-2 text-[13px] text-redup">
+        Tandai hari yang hujan, libur kuliah, atau gerai tutup, lalu hitung
+        ulang. Gerai tutup dihitung Rp0.
+      </p>
+
+      <ul className="mt-3 divide-y divide-[#f1ecd6]">
+        {kondisi.map((k, i) => {
+          const p = tampil.prediksi[i];
+          return (
+            <li key={i} className="space-y-2 py-3">
+              <p className="text-[15px] font-semibold">
+                {p ? labelHari(p) : `Hari ke-${i + 1}`}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <PilihKondisi
+                  label="Hujan"
+                  checked={k.hari_hujan}
+                  onChange={ubah(i, 'hari_hujan')}
+                />
+                <PilihKondisi
+                  label="Libur kuliah"
+                  checked={k.libur_kuliah}
+                  onChange={ubah(i, 'libur_kuliah')}
+                />
+                <PilihKondisi
+                  label="Gerai tutup"
+                  checked={k.tutup}
+                  onChange={ubah(i, 'tutup')}
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      {skenario.status === 'gagal' && (
+        <p role="alert" className="mt-2 text-sm font-semibold text-merah">
+          {skenario.pesan}
+        </p>
+      )}
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={hitung}
+          disabled={sibuk}
+          className="tombol-kecil"
+        >
+          {sibuk ? 'Menghitung...' : 'Hitung ulang perkiraan'}
+        </button>
+        {skenario.status !== 'diam' && (
+          <button
+            type="button"
+            onClick={kembali}
+            disabled={sibuk}
+            className="tombol-kecil"
+          >
+            Kembali ke bawaan
+          </button>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function Isi({ data, aturan }) {
   const { prediksi } = data;
   const tertinggi = prediksi.reduce((a, b) => (b.omzet > a.omzet ? b : a));
   const terendah = prediksi.reduce((a, b) => (b.omzet < a.omzet ? b : a));
@@ -301,6 +421,7 @@ function Isi({ data }) {
       <div className="min-w-0 space-y-4">
         <Hero data={data} tertinggi={tertinggi} terendah={terendah} />
         <Grafik prediksi={prediksi} tertinggi={tertinggi} terendah={terendah} />
+        {aturan}
         <Rincian prediksi={prediksi} tertinggi={tertinggi} />
       </div>
       <Samping data={data} />
@@ -310,7 +431,9 @@ function Isi({ data }) {
 
 export default function PerkiraanOmzet() {
   const hasil = usePerkiraan();
-  const data = hasil.status === 'siap' ? hasil.data : null;
+  const skenario = useSkenario();
+  const dasar = hasil.status === 'siap' ? hasil.data : null;
+  const data = skenario.status === 'siap' ? skenario.data : dasar;
 
   return (
     <section aria-labelledby="judul-perkiraan" className="space-y-4">
@@ -329,6 +452,7 @@ export default function PerkiraanOmzet() {
         <div className="flex gap-2">
           <Lencana>{data?.label ?? 'Estimasi'}</Lencana>
           <Lencana>{data?.keterangan ?? 'Data contoh'}</Lencana>
+          {skenario.status === 'siap' && <Lencana>Kondisi diatur</Lencana>}
         </div>
       </div>
 
@@ -349,7 +473,14 @@ export default function PerkiraanOmzet() {
         </div>
       )}
 
-      {data && <Isi data={data} />}
+      {data && (
+        <Isi
+          data={data}
+          aturan={
+            <AturKondisi dasar={dasar} tampil={data} skenario={skenario} />
+          }
+        />
+      )}
     </section>
   );
 }
