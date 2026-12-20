@@ -1,0 +1,14 @@
+id_transaksi,tanggal,jam,menu,jumlah,topping,harga_satuan,harga_topping,total,hari_hujan,status
+TRX-000528,2025-11-12,21:19,Pisang Choco Crunchy,10.0,,16000.0,0,83000,Ya,selesai
+TRX-002610,2025-12-25,20:28,Pisang Milo,0.0,Milo,15000.0,3000,24000,Tidak,selesai
+TRX-002904,2025-12-31,15:25,Pisang Tiramisu,20.0,,14000.0,0,11000,Tidak,selesai
+TRX-004413,2026-02-14,21:00,Pisang Coklat Keju,100.0,,14000.0,0,27000,Ya,selesai
+TRX-004738,2026-02-20,20:44,Pisang Matcha,,,15000.0,0,14000,Ya,selesai
+TRX-005128,2026-02-27,18:46,Pisang Keju,20.0,,14000.0,0,26000,Ya,selesai
+TRX-007281,2026-04-15,21:21,Pisang Milo,0.0,,15000.0,0,12000,Ya,selesai
+TRX-008388,2026-05-05,20:58,Pisang Keju,0.0,Glaze,14000.0,3000,57000,Tidak,selesai
+TRX-008844,2026-05-12,19:40,Pisang Keju,,,14000.0,0,12000,Tidak,selesai
+TRX-011287,2026-06-23,19:11,Pisang Taro,,,14000.0,0,26000,Tidak,selesai
+TRX-012520,2026-07-21,20:26,Pisang Matcha,,,15000.0,0,42000,Tidak,selesai
+TRX-015365,2026-09-22,18:54,Pisang Keju,,,14000.0,0,11000,Tidak,selesai
+TRX-016514,2026-10-12,18:30,Pisang Keju,,,14000.0,0,20000,Tidak,selesai

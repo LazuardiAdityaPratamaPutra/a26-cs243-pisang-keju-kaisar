@@ -1,0 +1,17 @@
+jenis,nama,harga,bobot_popularitas
+menu,Pisang Original,11000,0.06
+menu,Pisang Keju,14000,0.14
+menu,Pisang Coklat,14000,0.08
+menu,Pisang Coklat Keju,14000,0.17
+menu,Pisang Tiramisu,14000,0.09
+menu,Pisang Taro,14000,0.04
+menu,Pisang Matcha,15000,0.05
+menu,Pisang Meses Keju,15000,0.09
+menu,Pisang Milo,15000,0.12
+menu,Pisang Choco Oreo,15000,0.06
+menu,Pisang Choco Crunchy,16000,0.1
+topping,Oreo,5000,0.2
+topping,Milo,3000,0.15
+topping,Glaze,3000,0.13
+topping,Keju,4000,0.3
+topping,Coklat,4000,0.22

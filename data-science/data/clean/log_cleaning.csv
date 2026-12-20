@@ -1,0 +1,16 @@
+langkah,jumlah,keterangan
+1_duplikat,440,baris duplikat persis dibuang
+2_batal,451,transaksi batal dikeluarkan dari penjualan (disimpan di transaksi_batal.csv)
+3a_menu,602,nilai menu diseragamkan ke 11 menu baku
+3b_topping,511,nilai topping diseragamkan ke 5 topping baku
+4_angka_teks,684,nilai berformat 'Rp...' diubah menjadi angka
+5a_tanggal,696,tanggal berformat tidak baku diseragamkan ke YYYY-MM-DD
+5b_jam_titik,516,jam bertitik diganti titik dua
+5c_jam_luar,86,jam di luar 15.00-21.59 dikosongkan (tidak valid)
+5d_jam_kosong,433,jam kosong setelah pembersihan (tidak bisa dipulihkan)
+6a_hujan_ragam,857,penulisan hari_hujan diseragamkan ke Ya/Tidak
+6b_hujan_kosong,259,hari_hujan kosong diisi dari tanggal yang sama
+7_harga_satuan,253,harga_satuan kosong dipulihkan dari menu_harga.csv
+8a_jumlah_pulih,501,jumlah kosong/tidak masuk akal dipulihkan dari total / (harga_satuan + harga_topping)
+8b_jumlah_tidak_bisa,13,baris tidak bisa dipulihkan (jumlah dan total sama-sama rusak)
+9_total_dihitung_ulang,418,total tidak sesuai rumus dikoreksi

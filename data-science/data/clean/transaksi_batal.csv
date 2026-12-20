@@ -1,0 +1,452 @@
+id_transaksi,tanggal,jam,menu,jumlah,topping,harga_satuan,harga_topping,total,hari_hujan,status
+TRX-000036,2025-11-02,18:25,Pisang Milo,3,,15000,0,45000,TRUE,batal
+TRX-000100,2025-11-03,18:59,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-000124,2025-11-03,20:25,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-000137,2025-11-03,21:50,Pisang Milo,1,Coklat,15000,4000,19000,Tidak,batal
+TRX-000153,2025-11-04,18:40,Pisang Coklat,1,,14000,0,14000,Ya,batal
+TRX-000270,2025-11-07,18:14,Pisang Coklat Keju,1,,14000,0,14000,Ya,batal
+TRX-000324,2025-11-08,19:07,Pisang Choco Oreo,1,Milo,Rp15.000,3000,18000,Ya,batal
+TRX-000397,2025-11-10,18:19,Pisang Coklat Kju,2,Oreo,14000,5000,38000,Tidak,batal
+TRX-000403,2025-11-10,19.01,Pisang Coklat Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-000406,2025-11-10,19:05,Pisang Choco Crunchy,2,,16000,0,32000,Tidak,batal
+TRX-000442,2025-11-11,17:39,Pisang Taro,2,Coklat,14000,4000,36000,Tidak,batal
+TRX-000464,2025-11-11,18:42,Pisang Tiramisu,1,Glaze,14000,3000,17000,Tidak,batal
+TRX-000523,2025-11-12,20:49,Pisang Choco Crunchy,1,keju,Rp16.000,4000,20000,ya,batal
+TRX-000529,2025-11-12,21:22,Pisang Matcha ,1,OREO,15000,5000,20000,Ya,batal
+TRX-000539,2025-11-13,15:07,Pisang Coklat Keju,5,,14000,0,70000,Tidak,batal
+TRX-000718,2025-11-15,19:14,Pisang Choco Oreo,1,Keju,15000,4000,19000,Tidak,batal
+TRX-000819,2025-11-18,18:13,Pisang Milo,4,Oreo,15000,5000,80000,Ya,batal
+TRX-000882,2025-11-19,20:09,Pisang Taro,4,,14000,0,56000,Tidak,batal
+TRX-001010,2025-11-22,15:21,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-001112,2025-11-24,18:35,Pisang Keju,2,,14000,0,28000,Ya,batal
+TRX-001125,2025-11-24,20:18,Pisang Coklat Keju,1,,14000,0,14000,Ya,batal
+TRX-001139,2025-11-24,21:09,Pisang Matcha,2,,15000,0,30000,Ya,batal
+TRX-001160,2025-11-26,17:13,Pisang Original,1,,11000,0,11000,Tidak,batal
+TRX-001245,2025-11-27,20:13,Pisang Original,1,,11000,0,11000,Ya,batal
+TRX-001260,2025-11-28,15:45,Pisang Milo,1,Glaze,15000,3000,18000,Ya,batal
+TRX-001275,2025-11-29,17:05,Pisang Coklat Keju,1,,14000,0,14000,FALSE,batal
+TRX-001313,2025-11-30,15:26,Pisang Coklat Keju,3,,14000,0,42000,Ya,batal
+TRX-001402,2025-12-02,18:02,Pisang Coklat Keju,1,Keju,14000,4000,18000,N,batal
+TRX-001455,2025-12-03,15:33,Pisang Coklat,4,Keju,14000,4000,72000,Ya,batal
+TRX-001463,2025-12-03,17:02,Pisang Choco Oreo,1,,15000,0,15000,Ya,batal
+TRX-001496,2025-12-03,19:43,Pisang Keju,1,,14000,0,14000,Ya,batal
+TRX-001526,2025-12-04,16:07,Pisang Coklat,1,Coklat ,14000,4000,18000,Ya,batal
+TRX-001582,2025-12-05,19:02,Pisang Taro,1,,14000,0,14000,Ya,batal
+TRX-001682,2025-12-07,16:14,Pisang Meses Keju,1,milo,15000,3000,18000,Tidak,batal
+TRX-001707,2025-12-07,19:33,Pisang Tiramisu,1,OREO,14000,5000,19000,Tidak,batal
+TRX-001711,2025-12-07,20:10,Pisang Choco Crunchy,2,,16000,0,32000,Tidak,batal
+TRX-001716,2025-12-07,20:40,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-001746,2025-12-08,17:18,Pisang Choco Crunchy,2,,16000,0,32000,,batal
+TRX-001772,2025-12-08,19:51,Pisang Choco Oreo,1,,15000,0,15000,Tidak,batal
+TRX-001820,2025-12-09,17:57,Pisang Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-001835,2025-12-09,18:59,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-001848,2025-12-09,19:36,Pisang Meses Keju,5,Milo,15000,3000,90000,Tidak,batal
+TRX-001905,2025-12-10,18:43,Pisang Coklat Keju,1,,14000,0,14000,Ya,batal
+TRX-001924,2025-12-10,19:55,Pisang Taro,4,Keju,14000,4000,72000,Ya,batal
+TRX-001929,2025-12-10,20:29,Pisang Choco Oreo,1,,15000,0,15000,Ya,batal
+TRX-001945,2025-12-11,16:44,Pisang Meses Keju,1,Oreo,15000,5000,20000,Ya,batal
+TRX-002028,2025-12-12,19:35,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-002038,2025-12-12,20:32,Pisang Original,1,Milo,11000,3000,Rp14.000,Tidak,batal
+TRX-002078,2025-12-13,18:47,Pisang Tiramisu,2,Milo,14000,3000,34000,Tidak,batal
+TRX-002109,2025-12-13,21:02,Pisang Taro,1,,14000,0,14000,Tidak,batal
+TRX-002185,2025-12-16,16:35,Pisang Milo,1,Keju,15000,4000,19000,Tidak,batal
+TRX-002187,2025-12-16,16:47,Pisang Choco Oreo,2,Keju,15000,4000,38000,Tidak,batal
+TRX-002190,2025-12-16,17:23,Pisang Choco Oreo,1,,15000,0,15000,Tidak,batal
+TRX-002247,2025-12-17,20:45,Pisang Keju,1,,14000,0,20000,Tidak,batal
+TRX-002296,2025-12-18,,Pisang Coklat Keju,2,Oreo,14000,5000,38000,Ya,batal
+TRX-002393,2025-12-21,16:00,Pisang Coklat Keju,4,,14000,0,56000,Tidak,batal
+TRX-002442,2025-12-22,17:15,Pisang Choco Crunchy,1,COKLAT,16000,4000,20000,Ya,batal
+TRX-002475,2025-12-23,16:49,Pisang Coklat Keju,2,Keju,14000,4000,36000,Ya,batal
+TRX-002513,2025-12-23,20:20,Pisang Meses Keju,2,,15000,0,30000,Ya,batal
+TRX-002579,2025-12-25,18:03,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-002630,2025-12-26,16:13,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-002674,2025-12-26,19:42,Pisang Coklat Keju,1,Oreo,14000,5000,19000,Tidak,batal
+TRX-002731,2025-12-27,20:29,Pisang Meses Keju,1,,15000,0,15000,Ya,batal
+TRX-002742,2025-12-28,16:26,Pisang Choco Oreo,1,,15000,0,15000,Tidak,batal
+TRX-002791,2025-12-28,21:28,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-002798,2025-12-29,15:21,Pisang Meses Keju,4,Keju,15000,4000,76000,Tidak,batal
+TRX-002803,2025-12-29,17:12,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-002826,2025-12-29,19:27,Pisang Meses Keju,1,Milo,15000,3000,18000,Tidak,batal
+TRX-002833,2025-12-29,19:54,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-002879,2025-12-30,19:19,Pisang Choco Crunchy,1,,16000,0,16000,Ya,batal
+TRX-002884,2025-12-30,19:38,Pisang Taro,2,,14000,0,28000,Ya,batal
+TRX-002897,2025-12-30,21:37,Pisang Coklat,1,,14000,0,14000,Ya,batal
+TRX-002901,2025-12-30,21:58,Pisang Keju,4,,14000,0,Rp56.000,Ya,batal
+TRX-002906,2025-12-31,16:07,Pisang Tiramisu,2,Glaze,14000,3000,34000,Tidak,batal
+TRX-002919,2025-12-31,17:26,Pisang Matcha,1,,15000,0,15000,Tidak,batal
+TRX-002943,2025-12-31,19:19,Pisang Choco Crunchy,2,OREO,16000,5000,42000,Tidak,batal
+TRX-003126,2026-01-03,21:14,Pisang Coklat,1,Keju,14000,4000,18000,Tidak,batal
+TRX-003152,2026-01-04,19:15,Pisang Choco Crunchy,4,,16000,0,64000,Tidak,batal
+TRX-003181,2026-01-05,17:27,Pisang Coklat,2,,14000,0,28000,Tidak,batal
+TRX-003210,2026-01-05,21:55,Pisang Meses Keju,3,,15000,0,45000,Tidak,batal
+TRX-003230,2026-01-06,19:40,Pisang Original,1,,11000,0,11000,Ya,batal
+TRX-003347,2026-01-10,21:30,Pisang Matcha,1,,15000,0,15000,Ya,batal
+TRX-003378,2026-01-11,21:29,Pisang Matcha,2,Coklat,15000,4000,38000,Tidak,batal
+TRX-003439,2026-01-14,17:39,Pisang Coklat Keju,2,,14000,0,28000,Ya,batal
+TRX-003444,2026-01-14,18:31,Pisang Milo,,,15000,0,30000,Ya,batal
+TRX-003474,2026-01-15,17:57,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-003494,2026-01-15,21:45,Pisang Choco Crunchy,3,,16000,0,48000,Tidak,batal
+TRX-003514,2026-01-16,19:17,Pisang Milo,1,,15000,0,15000,Ya,batal
+TRX-003570,2026-01-19,06:10,Pisang Coklat Keju,1,,14000,0,14000,Ya,batal
+TRX-003597,2026-01-20,20.18,Pisang Choco Crunchy,1,Keju,16000,4000,20000,Ya,batal
+TRX-003726,2026-01-24,19:39,Pisang Tiramisu,1,,14000,0,14000,Ya,batal
+TRX-003729,2026-01-24,19:46,Pisang Coklat Keju,,,14000,0,28000,YA,batal
+TRX-003793,2026-01-28,16:32,Pisang Coklat Keju,1,KEJU,,4000,18000,Tidak,batal
+TRX-003847,2026-01-30,16:39,Pisang Original,3,,11000,0,33000,Ya,batal
+TRX-003851,2026-01-30,17:10,Pisang Milo,1,,15000,0,15000,Ya,batal
+TRX-003878,2026-01-30,20:14,Pisang Tiramisu,1,Glaze,14000,3000,17000,Ya,batal
+TRX-003943,2026-02-02,16:47,Pisang Matcha,1,,15000,0,15000,Tidak,batal
+TRX-003949,2026-02-02,17:59,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-004001,2026-02-03,20:11,Pisang Matcha,5,,15000,0,75000,Ya,batal
+TRX-004029,4-2-26,19:18,Pisang Matcha,1,,15000,0,15000,Ya,batal
+TRX-004042,04/02/2026,21:09,Pisang Choco Crunchy,4,,16000,0,64000,Ya,batal
+TRX-004080,2026-02-06,16:15,Pisang Original,2,Coklat,11000,4000,30000,Tidak,batal
+TRX-004136,2026-02-08,20:14,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-004140,2026-02-08,21:30,Pisang Matcha,3,Glaze,15000,3000,54000,Tidak,batal
+TRX-004154,2026-02-09,16:15,Pisang Keju,3,Milo,14000,3000,51000,,batal
+TRX-004257,2026-02-11,17:15,Pisang Coklat,4,Keju,14000,4000,72000,1,batal
+TRX-004273,2026-02-12,17:20,Pisang Keju,1,Keju,14000,4000,18000,Ya,batal
+TRX-004326,2026-02-13,17:57,Pisang Tiramisu,2,,14000,0,28000,Tidak,batal
+TRX-004416,2026-02-14,21:26,Pisang Coklat Keju,1,Milo,14000,3000,17000,Ya,batal
+TRX-004435,2026-02-15,18:38,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-004442,2026-02-15,19:22,Pisang Milo,1,Keju,15000,4000,19000,Tidak,batal
+TRX-004453,2026-02-15,20:29,Pisang Coklat,1,Coklat,14000,4000,18000,Tidak,batal
+TRX-004499,2026-02-16,21:54, Pisang Keju,1,,14000,0,14000,Ya,batal
+TRX-004511,2026-02-17,17:44,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-004547,2026-02-18,15:41,Pisang Coklat,1,Keju,14000,4000,18000,Tidak,batal
+TRX-004587,2026-02-18,18:46,Pisang Coklat,2,Keju,14000,4000,42000,0,batal
+TRX-004608,2026-02-18,20:25,Pisang Tiramisu,1,Keju,14000,4000,18000,Tidak,batal
+TRX-004662,2026-02-19,19:38,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-004775,2026-02-21,18:54,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-004810,2026-02-22,15.11,Pisang Meses Keju,2,,15000,0,30000,Tidak,batal
+TRX-004818,2026-02-22,16:33,Pisang Coklat,1,Keju,14000,4000,18000,Tidak,batal
+TRX-004828,2026-02-22,17:56,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-004850,2026-02-22,20:47,Pisang Coklat,,,14000,0,14000,Tidak,batal
+TRX-004969,2026-02-24,20:02,Pisang Coklat,1,Keju,14000,4000,18000,Tidak,batal
+TRX-004990,2026-02-25,17:07,Pisang Choco Crunchy,1,,16000,0,16000,Ya,batal
+TRX-005019,2026-02-25,19:51,Pisang Milo,1,,15000,0,15000,Ya,batal
+TRX-005070,2026-02-26,18:46,Pisang Meses Keju,1,Keju,15000,4000,19000,Tidak,batal
+TRX-005079,2026-02-26,19:44,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-005095,2026-02-26,20:40,Pisang Meses Keju,2,Glaze,15000,3000,36000,Tidak,batal
+TRX-005111,2026-02-26,21:53,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-005164,2026-02-28,21:15,Pisang Coklat Keju,1,,14000,0,14000,Ya,batal
+TRX-005261,02/03/2026,20:03,Pisang Coklat,2,,14000,0,28000,Tidak,batal
+TRX-005269,2026-03-02,20:38,Pisang Milo,3,milo,15000,3000,54000,Tidak,batal
+TRX-005412,2026-03-04,21:57,Pisang Keju,1,Coklat,14000,4000,18000,Tidak,batal
+TRX-005414,2026-03-05,15:07,Pisang Original,3,,11000,0,33000,Tidak,batal
+TRX-005452,2026-03-05,19:45,Pisang Milo,2,,15000,0,30000,Tidak,batal
+TRX-005476,2026-03-06,17:28,Pisang Choco Crunchy,1,Milo,16000,3000,19000,Ya,batal
+TRX-005510,2026-03-06,,Pisang Choco Crunchy,1,Keju,16000,4000,20000,Ya,batal
+TRX-005535,2026-03-07,17:12,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-005537,2026-03-07,17:45,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-005603,2026-03-08,18.13,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-005625,2026-03-08,20:26,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-005675,2026-03-09,18:27,Pisang Coklat,1,Coklat,14000,4000,18000,Tidak,batal
+TRX-005677,2026-03-09,18:31,Pisang Keju,1,,Rp14.000,0,14000,Tidak,batal
+TRX-005686,2026-03-09,19:11,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-005700,2026-03-09,20:03,Pisang Coklat Keju,,,14000,0,28000,Tidak,batal
+TRX-005722,2026-03-10,15:46,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-005789,2026-03-10,20:58,Pisang Tiramisu,1,Oreo,,5000,19000,Tidak,batal
+TRX-005847,2026-03-11,20:34,Pisang Matcha,4,Keju,15000,4000,76000,Tidak,batal
+TRX-005880,2026-03-12,17:24,Pisang Taro,1,Glaze,Rp14.000,3000,17000,Tidak,batal
+TRX-005888,2026-03-12,18:27,Pisang Taro,1,,14000,0,Rp14.000,FALSE,batal
+TRX-005906,12/03/2026,20:48,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-005919,2026-03-12,21:30,Pisang Keju,2,,14000,0,28000,Tidak,batal
+TRX-006009,2026-03-14,18:50,Pisang Milo,2,,15000,0,30000,Tidak,batal
+TRX-006056,2026-03-15,20:07,Pisang Meses Keju,1,,15000,0,15000,Ya,batal
+TRX-006073,2026-03-16,17:16,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-006084,2026-03-16,18:01,Pisang Meses Keju,2,,15000,0,30000,Tidak,batal
+TRX-006225,2026-03-25,19:40,Pisang Coklat,1,Milo ,14000,3000,17000,Tidak,batal
+TRX-006229,2026-03-25,20:09,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-006293,2026-03-26,19:42,Pisang Coklat Keju,1,Glaze,14000,3000,17000,Tidak,batal
+TRX-006311,2026-03-26,21:12,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-006323,2026-03-28,16:24,Pisang Milo,2,,15000,0,30000,FALSE,batal
+TRX-006442,2026-03-31,19:27,Pisang Keju,1,,14000,0,14000,Ya,batal
+TRX-006474,2026-04-01,17:42,Pisang Original,3,KEJU,11000,4000,45000,Ya,batal
+TRX-006570,2026-04-02,19.16,Pisang Choco Oreo,1,,15000,0,15000,N,batal
+TRX-006721,2026-04-04,20:40,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-006821,2026-04-07,15:33,Pisang Tiramisu,1,,,0,14000,Tidak,batal
+TRX-006834,2026-04-07,17:32,Pisang Meses Keju,4,,15000,0,60000,Tidak,batal
+TRX-006851,2026-04-07,19:05,Pisang Matcha,1,,15000,0,15000,Tidak,batal
+TRX-006895,2026-04-08,17:29,Pisang Coklat Keju,2,Glaze,14000,3000,34000,Tidak,batal
+TRX-006951,2026-04-09,16:03,Pisang Tiramisu,3,,14000,0,42000,Tidak,batal
+TRX-006996,2026-04-10,15:03,Pisang Original,1,,11000,0,11000,Tidak,batal
+TRX-007049,2026-04-11,16:10,Pisang Coklat Keju,2,Keju,14000,4000,36000,Tidak,batal
+TRX-007080,2026-04-11,20:11,Pisang Meses Keju,1,Coklat,15000,4000,19000,Tidak,batal
+TRX-007108,2026-04-12,17:10,Pisang Choco Oreo,1,Milo ,15000,3000,18000,Tidak,batal
+TRX-007122,2026-04-12,19:44,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-007135,2026-04-12,21:22,Pisang Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-007145,2026-04-13,16:21,Pisang Keju,3,,14000,0,42000,Ya,batal
+TRX-007151,2026-04-13,17:15,Pisang Taro,3,,14000,0,42000,Ya,batal
+TRX-007170,2026-04-13,19:43,Pisang Choco Crunchy,3,,16000,0,48000,Ya,batal
+TRX-007194,2026-04-14,17:26,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-007225,2026-04-14,20:16,Pisang Coklat,2,,14000,0,28000,Tidak,batal
+TRX-007233,2026-04-14,20:46,Pisang Original,1,Keju,11000,4000,15000,Tidak,batal
+TRX-007234,2026-04-14,20:46,Pisang Coklat,2,Coklat,14000,4000,36000,Tidak,batal
+TRX-007251,2026-04-15,16:22,Pisang Milo,5,,15000,0,75000,Ya,batal
+TRX-007275,2026-04-15,19:49,Pisang Tiramisu,1,,14000,0,14000,Ya,batal
+TRX-007346,2026-04-16,21:44,Pisang Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-007406,2026-04-18,21:56,Pisang Coklat Keju,3,Oreo,14000,5000,Rp57.000,Tidak,batal
+TRX-007425,2026-04-19,18:33,Pisang Choco Crunchy,1,,16000,0,22000,Ya,batal
+TRX-007469,2026-04-20,17:47,Pisang Tiramisu,3,,14000,0,42000,Tidak,batal
+TRX-007471,2026-04-20,18:06,Pisang Coklat,2,,14000,0,28000,Tidak,batal
+TRX-007545,2026-04-21,19:37,Pisang Choco Crunchy,1,Glaze,16000,3000,19000,Ya,batal
+TRX-007552,2026-04-21,20:18,Pisang Meses Keju,1,keju,15000,4000,19000,Ya,batal
+TRX-007563,2026-04-21,21:10,Pisang Coklat,1,Glaze,14000,3000,17000,Ya,batal
+TRX-007606,2026-04-22,19:16,Pisang Taro,3,,14000,0,42000,0,batal
+TRX-007686,2026-04-23,19:55,Pisang Milo,1,Milo,15000,3000,18000,Tidak,batal
+TRX-007772,2026-04-24,21:18,Pisang Coklat Keju,4,,14000,0,56000,Tidak,batal
+TRX-007776,2026-04-24,21:26,Pisang Matcha,1,Keju,15000,4000,19000,Tidak,batal
+TRX-007796,2026-04-25,17:07,Pisang Tiramisu,2,Coklat,14000,4000,36000,Tidak,batal
+TRX-007897,2026-04-27,15:32,Pisang Meses Keju,1,Glaze,15000,3000,18000,Tidak,batal
+TRX-007904,2026-04-27,17:19,Pisang Choco Crunchy,10,,16000,0,32000,Tidak,batal
+TRX-008091,2026-04-30,18:18,Pisang Coklat Keju,3,Keju,14000,4000,52000,Tidak,batal
+TRX-008159,2026-05-01,18:29,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-008271,2026-05-04,16:47,Pisang Taro,1,,14000,0,14000,Tidak,batal
+TRX-008274,2026-05-04,17:08,Pisang Matcha,2,,15000,0,30000,Tidak,batal
+TRX-008277,2026-05-04,17:35,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-008299,2026-05-04,18:50,Pisang Milo,0,,,0,15000,Tidak,batal
+TRX-008307,2026-05-04,19:18,Pisang Meses Keju,1,,15000,0,10000,Tidak,batal
+TRX-008363,2026-05-05,19:03,Pisang Milo,2,,15000,0,30000,Tidak,batal
+TRX-008365,2026-05-05,19:09,Pisang Keju,2,Oreo,14000,5000,38000,0,batal
+TRX-008375,2026-05-05,20:03,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-008474,2026-05-07,17:20,Pisang Choco Crunchy,2,,16000,0,32000,Tidak,batal
+TRX-008477,2026-05-07,17:34,Pisang Choco Crunchy,3,,16000,0,48000,Tidak,batal
+TRX-008495,2026-05-07,18:42,Pisang Choco Crunchy,1,Keju,16000,4000,20000,Tidak,batal
+TRX-008509,2026-05-07,20:01,Pisang Matcha,3,,15000,0,45000,Tidak,batal
+TRX-008547,2026-05-08,17:03,Pisang Matcha,1,,15000,0,15000,Tidak,batal
+TRX-008567,2026-05-08,19:13,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-008635,2026-05-09,17:58,Pisang Coklat Keju,1,,14000,0,16000,Tidak,batal
+TRX-008656,2026-05-09,19:27,Pisang Keju,2,,14000,0,28000,Tidak,batal
+TRX-008664,2026-05-09,19:58,Pisang Keju,4,,14000,0,56000,TIDAK,batal
+TRX-008774,2026-05-11,19:08,Pisang Original,1,,11000,0,11000,Tidak,batal
+TRX-008778,2026-05-11,19:28,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-008867,2026-05-12,20:57,Pisang Milo,2,,15000,0,30000,Tidak,batal
+TRX-008879,2026-05-13,16:00,Pisang Coklat Keju,1,,14000,0,14000,Ya,batal
+TRX-008985,2026-05-14,21:13,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-009003,2026-05-15,16:56,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-009026,2026-05-15,18:39,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-009124,2026-05-17,18:29,Pisang Coklat Keju,,Keju,,4000,18000,Tidak,batal
+TRX-009141,2026-05-17,20:34,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-009178,2026-05-18,18:45,Pisang Coklat Keju,4,Keju,Rp14.000,4000,72000,Tidak,batal
+TRX-009227,2026-05-19,17:08,Pisang Milo,2,,15000,0,30000,Tidak,batal
+TRX-009282,2026-05-20,17:00,Pisang Coklat Keju,1,,14000,0,14000,Ya,batal
+TRX-009291,2026-05-20,18:54,Pisang Coklat Keju,2,,14000,0,28000,Ya,batal
+TRX-009292,2026-05-20,18:55,Pisang Keju,2,Keju,14000,4000,36000,Ya,batal
+TRX-009347,2026-05-21,18:45,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-009487,2026-05-23,21.39,Pisang Coklat Keju,1,,14000,0,Rp14.000,Ya,batal
+TRX-009516,2026-05-24,19:48,Pisang Coklat Keju,1,,14000,0,Rp14.000,Tidak,batal
+TRX-009574,2026-05-25,18:47,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-009583,2026-05-25,19:26,Pisang Coklat,5,,14000,0,70000,Tidak,batal
+TRX-009590,2026-05-25,20:37,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-009654,2026-05-26,20:57,Pisang Coklat,2,Oreo,14000,5000,38000,Tidak,batal
+TRX-009669,2026-05-26,21:58,Pisang Choco Crunchy,1,Oreo,16000,5000,21000,N,batal
+TRX-009673,2026-05-27,15:55,Pisang Choco Oreo,1,Milo,15000,3000,Rp18.000,Ya,batal
+TRX-009780,2026-05-28,20:21,Pisang Choco Crunchy,2,,16000,0,32000,Tidak,batal
+TRX-009792,2026-05-28,21:40,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-009799,2026-05-29,15:55,Pisang Taro,1,,14000,0,14000,Tidak,batal
+TRX-009803,2026-05-29,16:11,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-009833,2026-05-29,18:55,Pisang Meses Keju,2,,15000,0,30000,Tidak,batal
+TRX-009841,2026-05-29,19:26,Pisang Choco Oreo,4,,15000,0,60000,Tidak,batal
+TRX-009929,2026-05-31,21:32,Pisang Choco Oreo,1,Keju,15000,4000,19000,Tidak,batal
+TRX-010024,2026-06-02,17:54,Pisang Original,2,,11000,0,22000,Tidak,batal
+TRX-010037,2-6-26,18:57,Pisang Original,4,,11000,0,44000,Tidak,batal
+TRX-010049,2026-06-02,20:10,Pisang Tiramisu,2,,14000,0,28000,Tidak,batal
+TRX-010064,2026-06-03,15:39,Pisang Milo,1,,,0,15000,Tidak,batal
+TRX-010154,2026-06-04,18:58,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-010165,2026-06-04,21:23,Pisang Matcha,1,,15000,0,15000,Tidak,batal
+TRX-010192,2026-06-05,18:30,Pisang Choco Oreo,1,,15000,0,15000,N,batal
+TRX-010222,2026-06-05,20:30,Pisang Choco Crunchy,2,Milo,16000,3000,38000,Tidak,batal
+TRX-010223,2026-06-05,20:30,Pisang Taro,1,Glaze,14000,3000,17000,Tidak,batal
+TRX-010226,2026-06-05,20:38,Pisang Meses Keju,2,,15000,0,30000,Tidak,batal
+TRX-010269,2026-06-06,19:34,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-010321,2026-06-07,18:57,Pisang Original,2,,11000,0,24000,Ya,batal
+TRX-010347,8-6-26,17:25,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-010348,2026-06-08,17:41,Pisang Coklat,,,14000,0,28000,Tidak,batal
+TRX-010367,2026-06-08,19:01,Pisang Meses Keju,,,15000,0,15000,Tidak,batal
+TRX-010427,2026-06-09,18:50,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-010499,2026-06-10,19:09,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-010567,2026-06-11,18:37,Pisang Matcha,2,Oreo,15000,5000,40000,Tidak,batal
+TRX-010613,2026-06-12,15:45,Pisang Keju,2,Coklat,14000,4000,36000,Tidak,batal
+TRX-010629,2026-06-12,17:52,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-010691,2026-06-13,17:57,Pisang Milo,20,Milo,15000,3000,18000,Tidak,batal
+TRX-010693,2026-06-13,18:27,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-010706,2026-06-13,19:39,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-010732,2026-06-14,16:38,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-010757,2026-06-14,20:35,Pisang Coklat Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-010776,2026-06-15,16:33,Pisang Choco Crunchy,1,,16000,0,22000,Tidak,batal
+TRX-010781,2026-06-15,17:09,Pisang Keju,0,Keju,14000,4000,36000,Tidak,batal
+TRX-010791,2026-06-15,17:52,Pisang Tiramisu,3,,14000,0,42000,Tidak,batal
+TRX-010820,2026-06-15,19:32,Pisang Meses Keju,2,Milo,15000,3000,36000,Tidak,batal
+TRX-010821,2026-06-15,19:33,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-010824,2026-06-15,19:48,Pisang Taro,1,,14000,0,14000,Tidak,batal
+TRX-010850,2026-06-16,15:30,Pisang Original,1,Coklat,11000,4000,15000,Tidak,batal
+TRX-010863,2026-06-16,17:39,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-010913,2026-06-17,17:14,Pisang Tiramisu,1,Milo,14000,3000,17000,Tidak,batal
+TRX-010922,2026-06-17,17:43,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-010949,2026-06-17,19:43,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-010968,2026-06-17,21:04,Pisang Coklat Keju,1,Keju,Rp14.000,4000,18000,tidak,batal
+TRX-010979,2026-06-17,21:49,Pisang Meses Keju,3,Coklat,15000,4000,57000,Tidak,batal
+TRX-011007,2026-06-18,19:01,Pisang Coklat Keju,,,14000,0,14000,Tidak,batal
+TRX-011054,2026-06-19,18:05,Pisang Choco Oreo,1,,15000,0,15000,Ya,batal
+TRX-011126,2026-06-20,19:31,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-011160,2026-06-21,16:08,Pisang Milo,2,Keju,15000,4000,38000,Tidak,batal
+TRX-011171,2026-06-21,17:20,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-011193,2026-06-21,19:44,Pisang Coklat Keju,1,Oreo,14000,5000,19000,Tidak,batal
+TRX-011201,2026-06-21,21:03,Pisang Coklat Keju,3,Oreo,14000,5000,57000,Tidak,batal
+TRX-011210,2026-06-22,15.48, Pisang Matcha,1,,Rp15.000,0,15000,Tidak,batal
+TRX-011235,2026-06-22,20:42,Pisang Tiramisu,2,,14000,0,28000,Tidak,batal
+TRX-011306,2026-06-23,21:01,Pisang Milo,1,Coklat,15000,4000,19000,Tidak,batal
+TRX-011336,2026-06-24,18:14,Pisang Choco Oreo,1,Glaze,15000,3000,18000,Tidak,batal
+TRX-011338,2026-06-24,18:37,Pisang Coklat,1,coklat,14000,4000,18000,Tidak,batal
+TRX-011387,2026-06-25,18:28,Pisang Keju,1,,Rp14.000,0,14000,Ya,batal
+TRX-011476,2026-06-27,15:00,Pisang Original,1,,11000,0,11000,Tidak,batal
+TRX-011588,2026-06-29,19:02,Pisang Choco Crunchy,3,,16000,0,48000,Tidak,batal
+TRX-011626,2026-06-30,16:52,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-011646,2026-06-30,18:44,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-011669,2026-06-30,20:47,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-011727,2026-07-01,20:25,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-011733,2026-07-01,21:53,Pisang Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-011751,2026-07-02,17:38,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-011761,2026-07-02,18:40,Pisang Choco Crunchy,2,Milo,Rp16.000,3000,38000,Tidak,batal
+TRX-011788,2026-07-02,20:53,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-011795,2026-07-02,21:12,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-011873,2026-07-03,21:26,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-011909,2026-07-04,19:43,Pisang Choco Oreo,2,,15000,0,30000,Tidak,batal
+TRX-011954,2026-07-05,19:52,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-011961,2026-07-05,20:54,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-012173,2026-07-11,18:32,Pisang Choco Oreo,2,,15000,0,30000,Tidak,batal
+TRX-012186,2026-07-11,21:06,Pisang Meses Keju,2,,15000,0,30000,Tidak,batal
+TRX-012280,2026-07-14,19:34,Pisang Keju,5,,14000,0,70000,Tidak,batal
+TRX-012293,2026-07-14,21:10,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-012335,2026-07-16,18:50,Pisang Meses Keju,1,,15000,0,15000,N,batal
+TRX-012349,2026-07-16,20:03,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-012365,2026-07-17,16:09,Pisang Choco Crunchy ,2,Milo,16000,3000,38000,Tidak,batal
+TRX-012408,2026-07-18,19:10,Pisang Meses Keju,1,OREO,15000,5000,20000,Tidak,batal
+TRX-012410,2026-07-18,19:21,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-012421,2026-07-18,21:00,Pisang Keju,2,,14000,0,28000,Tidak,batal
+TRX-012428,2026-07-19,16:16,Pisang Choco Oreo,1,,15000,0,15000,Tidak,batal
+TRX-012456,2026-07-20,17:27,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-012458,2026-07-20,17:36,Pisang Keju,2,Milo,14000,3000,34000,Tidak,batal
+TRX-012468,2026-07-20,18:57,Pisang Tiramisu,3,Keju ,14000,4000,54000,Tidak,batal
+TRX-012500,2026-07-21,18.01,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-012530,22-7-26,16:57,Pisang Coklat Keju,1,,,0,14000,Tidak,batal
+TRX-012688,2026-07-26,20:13,Pisang Original,1,Keju,11000,4000,15000,Tidak,batal
+TRX-012732,2026-07-28,16:37,Pisang Matcha,1,,,0,15000,Tidak,batal
+TRX-012739,2026-07-28,17:34,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-012771,2026-07-29,17:42,Pisang Coklat Keju,1,,,0,14000,Ya,batal
+TRX-012784,2026-07-29,20:03,Pisang Choco Crunchy,1,,16000,0,16000,Ya,batal
+TRX-012792,2026-07-30,16:28,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-012796,2026-07-30,17:14,Pisang Choco Oreo,1,Oreo,15000,5000,20000,Tidak,batal
+TRX-012916,2026-08-01,21:50,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-012951,2026-08-03,17:55,Pisang Keju,1,Milo,14000,3000,17000,Tidak,batal
+TRX-012988,2026-08-04,19:32,Pisang Milo,1,,15000,0,15000,Ya,batal
+TRX-013071,2026-08-07,18:19,Pisang Coklat,3,,14000,0,42000,Tidak,batal
+TRX-013200,2026-08-11,15:16,Pisang Choco Crunchy,1,Keju,16000,4000,19000,Tidak,batal
+TRX-013228,2026-08-12,16:10,Pisang Choco Crunchy,1,,16000,0,Rp16.000,Tidak,batal
+TRX-013233,2026-08-12,17:03,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-013292,2026-08-13,19:29,Pisang Choco Crunchy,2,Milo,16000,3000,38000,Tidak,batal
+TRX-013317,2026-08-14,17:46,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-013385,2026-08-16,16:00,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-013395,2026-08-16,18:28,Pisang Original,2,Coklat,,4000,30000,Tidak,batal
+TRX-013518,2026-08-20,19:01,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-013535,2026-08-21,15:24,Pisang Choco Crunchy,1,Oreo,16000,5000,21000,Tidak,batal
+TRX-013540,2026-08-21,17:35,Pisang Keju,1,Keju,14000,4000,18000,0,batal
+TRX-013584,2026-08-22,20:05,Pisang Milo,1,Coklat,15000,4000,19000,Tidak,batal
+TRX-013642,2026-08-24,18.39,Pisang Coklat Keju,1,Glaze,14000,3000,17000,Tidak,batal
+TRX-013683,2026-08-24,20:42,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-013700,2026-08-25,15:03,Pisang Coklat Keju,5,,14000,0,70000,Tidak,batal
+TRX-013826,2026-08-27,15:17,Pisang Meses Keju,2,,15000,0,Rp30.000,Tidak,batal
+TRX-013916,2026-08-28,,Pisang Matcha,2,,15000,0,30000,Tidak,batal
+TRX-013947,2026-08-29,17:52,Pisang Original,1,Coklat,11000,4000,15000,Tidak,batal
+TRX-014106,2026-08-31,21:14,Pisang Choco Oreo,2,,15000,0,30000,Tidak,batal
+TRX-014111,2026-09-01,15:47,Pisang Meses Keju,3,Oreo,15000,5000,60000,Tidak,batal
+TRX-014115,2026-09-01,16:12,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-014138,2026-09-01,18:51,Pisang Choco Crunchy,4,,16000,0,64000,Tidak,batal
+TRX-014158,2026-09-01,20:44,Pisang Meses Keju,2,,15000,0,30000,Tidak,batal
+TRX-014170,2026-09-02,15:40,Pisang Coklat Keju,2,,14000,0,28000,tidak hujan,batal
+TRX-014210,2026-09-03,15:26,Pisang Coklat,5,,14000,0,70000,Tidak,batal
+TRX-014233,2026-09-03,19:40,Pisang Coklat Keju ,3,Oreo,14000,5000,57000,Tidak,batal
+TRX-014247,2026-09-03,21:03,Pisang Taro,1,,14000,0,14000,Tidak,batal
+TRX-014266,2026-09-04,16:11,Pisang Matcha,1,,15000,0,15000,Tidak,batal
+TRX-014278,2026-09-04,17:35,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-014289,2026-09-04,18:27,Pisang Choco Crunchy,1,,16000,0,16000,tidak hujan,batal
+TRX-014346,2026-09-05,18:19, Pisang Keju,1,Coklat,14000,4000,18000,Tidak,batal
+TRX-014391,2026-09-05,21:27,Pisang Keju,1,,14000,0,14000,tidak,batal
+TRX-014654,2026-09-11,16:03,Pisang Choco Oreo,1,Glaze,15000,3000,18000,Tidak,batal
+TRX-014657,2026-09-11,16:15,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-014658,2026-09-11,16:44,Pisang Coklat Keju,3,Milo,,3000,51000,Tidak,batal
+TRX-014692,2026-09-11,,Pisang Keju,1,,14000,0,14000,0,batal
+TRX-014729,2026-09-11,20:15,Pisang Milo,3,,15000,0,45000,Tidak,batal
+TRX-014767,2026-09-12,16:05,Pisang Tiramisu,10,,14000,0,14000,Tidak,batal
+TRX-014804,2026-09-12,20:13,Pisang Milo,4,Glaze,15000,3000,72000,Tidak,batal
+TRX-014874,2026-09-14,20:40,Pisang Choco Crunchy,3,,16000,0,48000,Tidak,batal
+TRX-014921,2026-09-15,19:39,Pisang Coklat,3,Coklat,14000,4000,54000,Tidak,batal
+TRX-014929,2026-09-15,20:29,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-015013,2026-09-17,16:30,Pisang Original,2,,11000,0,22000,Tidak,batal
+TRX-015039,2026-09-17,19:01,Pisang Milo,2,,15000,0,30000,Tidak,batal
+TRX-015056,2026-09-17,20:46,Pisang Choco Crunchy,1,,16000,0,16000,Tidak,batal
+TRX-015183,2026-09-19,21:22,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-015218,2026-09-20,18:56,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-015224,2026-09-20,19:22,Pisang Coklat Keju,4,,14000,0,56000,Tidak,batal
+TRX-015255,2026-09-21,16:24,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-015330,2026-09-22,16:02,Pisang Choco Crunchy,4,,16000,0,64000,Tidak,batal
+TRX-015382,2026-09-22,20:00,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-015387,2026-09-22,20:53,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-015549,2026-09-25,18:31,Pisang Coklat Keju,2,Oreo,14000,5000,38000,Tidak,batal
+TRX-015597,2026-09-26,18:46,Pisang Choco Crunchy,1,Glaze,16000,3000,19000,Ya,batal
+TRX-015611,2026-09-26,20:26,Pisang Choco Crunchy,1,Keju,16000,4000,20000,Ya,batal
+TRX-015648,2026-09-27,20:58,Pisang Choco Crunchy,5,Coklat,16000,4000,100000,Tidak,batal
+TRX-015649,2026-09-27,21:04, Pisang Coklat,2,,14000,0,28000,Tidak,batal
+TRX-015655,2026-09-28,16:07,Pisang Coklat Keju,1,Milo,14000,3000,17000,,batal
+TRX-015721,2026-09-29,,Pisang Choco Crunchy,4,,16000,0,64000,Tidak,batal
+TRX-015723,2026-09-29,18:31,Pisang Matcha,1,Keju,15000,4000,19000,Tidak,batal
+TRX-015743,2026-09-29,20:33,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-015750,2026-09-29,20:42,Pisang Cokelat,4,,14000,0,56000,Tidak,batal
+TRX-015787,2026-09-30,17:57,Pisang Choco Crunchy,2,Keju,16000,4000,40000,Tidak,batal
+TRX-015854,2026-10-01,18:18,Pisang Choco Oreo,1,,15000,0,15000,Tidak,batal
+TRX-015869,2026-10-01,19:33,Pisang Milo,2,Keju,15000,4000,38000,Tidak,batal
+TRX-015908,2026-10-02,17:33,Pisang Keju,2,Oreo,14000,5000,38000,Tidak,batal
+TRX-015969,2026-10-03,15:48,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-016073,2026-10-05,17:51,Pisang Meses Keju,3,,15000,0,45000,Tidak,batal
+TRX-016078,2026-10-05,18:03,Pisang Keju,2,Oreo,14000,5000,38000,Tidak,batal
+TRX-016181,2026-10-07,16:15,Pisang Coklat Keju,2,,14000,0,28000,Tidak,batal
+TRX-016189,2026-10-07,17:04,Pisang Tiramisu,1,Keju,14000,4000,18000,Tidak,batal
+TRX-016244,2026-10-08,16:31,Pisang Coklat,1,,14000,0,14000,Tidak,batal
+TRX-016276,2026-10-08,18:24,Pisang Original,2,,11000,0,22000,Tidak,batal
+TRX-016312,2026-10-08,21:06,Pisang Keju,2,,14000,0,28000,Tidak,batal
+TRX-016321,2026-10-08,21.17,Pisang Coklat Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-016340,2026-10-09,16:16,Pisang Meses Keju,2,Keju,15000,4000,38000,Tidak,batal
+TRX-016344,2026-10-09,16:35,Pisang Tiramisu,1,,14000,0,14000,Tidak,batal
+TRX-016386,2026-10-09,20:23,Pisang Milo,1,,15000,0,15000,Tidak,batal
+TRX-016416,2026-10-10,17:18,Pisang Meses Keju,2,,15000,0,30000,Ya,batal
+TRX-016436,2026-10-10,19:31,Pisang Milo,1,,Rp15.000,0,15000,Ya,batal
+TRX-016455,2026-10-11,16:05,Pisang Coklat Keju,1,,14000,0,14000,,batal
+TRX-016487,11-10-26,21:48,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-016634,2026-10-14,19:49,Pisang Milo,1,,15000,0,15000,Ya,batal
+TRX-016669,2026-10-15,17:31,Pisang Meses Keju,1,,15000,0,15000,Ya,batal
+TRX-016707,2026-10-16,00:25,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-016767,2026-10-16,21:34,Pisang Taro,2,,14000,0,28000,Tidak,batal
+TRX-016772,2026-10-16,21:56,Pisang Meses Keju,1,,15000,0,15000,Tidak,batal
+TRX-016790,2026-10-17,17:34,Pisang Meses Keju,2,Oreo,15000,5000,40000,Tidak,batal
+TRX-016805,2026-10-17,18:25,Pisang Meses Keju,1,GLAZE,15000,3000,18000,TIDAK,batal
+TRX-016872,2026-10-18,20:33,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-016934,2026-10-19,21:33,Pisang Milo,4,Coklat,15000,4000,76000,Tidak,batal
+TRX-016940,2026-10-19,21:54,Pisang Original,2,,11000,0,22000,Tidak,batal
+TRX-016998,2026-10-21,18:28,Pisang Choco Oreo,4,Coklat,15000,4000,76000,,batal
+TRX-017006,2026-10-21,18:53,Pisang Tiramisu,,,Rp14.000,0,14000,Tidak,batal
+TRX-017015,2026-10-21,20:23,Pisang Keju,1,,14000,0,14000,Tidak,batal
+TRX-017027,2026-10-22,16:14,Pisang Tiramisu,5,,14000,0,70000,Ya,batal
+TRX-017036,2026-10-22,17:22,Pisang Choco Crunchy,1,Keju,16000,4000,20000,Ya,batal
+TRX-017044,2026-10-22,18:34,Pisang Choco Oreo,1,Keju,15000,4000,19000,Ya,batal
+TRX-017059,2026-10-22,20:32,Pisang Choco Crunchy,1,Keju,16000,4000,20000,Ya,batal
+TRX-017095,2026-10-23,18:36,Pisang Coklat Keju,1,,14000,0,14000,Tidak,batal
+TRX-017104,2026-10-23,19.12,Pisang Choco Crunchy,1,Glaze,16000,3000,19000,Tidak,batal
+TRX-017211,2026-10-25,17:37,Pisang Keju,1,Keju,14000,4000,18000,Tidak,batal
+TRX-017220,2026-10-25,18:47,Pisang Keju,1,Glaze,14000,3000,17000,Tidak,batal
+TRX-017307,2026-10-27,15:11,Pisang Coklat Keju,1,Milo,14000,3000,17000,Ya,batal
+TRX-017402,2026-10-29,15:37,Pisang Original,1,,11000,0,11000,Tidak,batal
+TRX-017451,2026-10-29,19.57,Pisang Coklat,3,Oreo,14000,5000,57000,Tidak,batal
+TRX-017496,2026-10-30,17:13,Pisang Taro,4,,14000,0,56000,Tidak,batal
+TRX-017535,2026-10-30,20:14,Pisang Matcha,3,Coklat,15000,4000,57000,Tidak,batal
+TRX-017591,2026-10-31,20:20,Pisang Meses Keju,2,,15000,0,30000,Tidak,batal
