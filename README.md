@@ -22,11 +22,12 @@ Website pencatatan dan pembukuan penjualan harian untuk UMKM **Pisang Keju Kaisa
 9. [Dokumentasi API](#dokumentasi-api)
 10. [Data contoh](#data-contoh)
 11. [Model perkiraan penjualan](#model-perkiraan-penjualan)
-12. [Pengujian](#pengujian)
-13. [Deploy](#deploy)
-14. [Batasan prototipe](#batasan-prototipe)
-15. [Sumber data, API, dan pustaka](#sumber-data-api-dan-pustaka)
-16. [Tim](#tim)
+12. [Layanan asisten](#layanan-asisten)
+13. [Pengujian](#pengujian)
+14. [Deploy](#deploy)
+15. [Batasan prototipe](#batasan-prototipe)
+16. [Sumber data, API, dan pustaka](#sumber-data-api-dan-pustaka)
+17. [Tim](#tim)
 
 ---
 
@@ -60,7 +61,7 @@ Pisang Keju Kaisar adalah usaha olahan pisang goreng di Surabaya yang dijalankan
 
 | Fitur | Penjelasan |
 |---|---|
-| **Dashboard penjualan** | Kartu ringkasan, tren omzet harian, omzet mingguan, menu terlaris, topping terpopuler, jam ramai, serta perbandingan hari hujan dan tidak hujan. Ada filter rentang tanggal |
+| **Dashboard penjualan** | Kartu ringkasan, tren omzet harian, omzet mingguan, menu terlaris, topping terpopuler, jam ramai, serta perbandingan hari hujan dan tidak hujan. Ada filter rentang tanggal, lima pertanyaan bisnis beserta rekomendasi tindakan (usulan), dan perkiraan omzet 7 hari di halaman yang sama |
 | **Perkiraan omzet** | Perkiraan penjualan harian hingga 7 hari ke depan dari model buatan tim, berlabel **Estimasi** dan **Data contoh** |
 | **Asisten tanya-jawab** | Pemilik bertanya tentang penjualan dalam bahasa sehari-hari, dijawab berdasarkan data penjualan. Pertanyaan yang datanya tidak ada dijawab "informasi belum ada" |
 
@@ -79,8 +80,8 @@ Aturan hitung yang dipakai di seluruh aplikasi:
 2. Tab **Catat**: pilih menu, topping, dan jumlah, lalu tekan **Tambah** untuk menambah menu lain ke pesanan yang sama, atau langsung **Simpan Penjualan**.
 3. Kalau ada catatan yang salah, buka **Riwayat hari ini** lalu pilih **Ubah**, **Batalkan**, atau **Hapus**.
 4. Setelah gerai tutup, buka tab **Tutup Hari**, isi **uang hasil hitungan**, centang **Hari ini hujan** bila perlu, lalu simpan. Hasilnya **Sesuai** atau besar selisihnya.
-5. Tab **Dashboard** menampilkan ringkasan dan grafik penjualan.
-6.Tab **Chatbot atau Asisten** menampilkan pesan dengan Asisten AI yang berasal dari Gemini API
+5. Tab **Dashboard** menampilkan ringkasan dan grafik penjualan, lima pertanyaan bisnis beserta rekomendasi, dan perkiraan omzet 7 hari.
+6. Tab **Chatbot atau Asisten** menampilkan pesan dengan Asisten AI yang berasal dari Gemini API.
 
 ---
 
@@ -91,9 +92,10 @@ Aturan hitung yang dipakai di seluruh aplikasi:
 | Frontend | React 19, Vite, Tailwind CSS v4, Recharts |
 | Backend | Node.js (versi 20 atau lebih baru), Express 5, Joi (validasi), pg (PostgreSQL) |
 | Database | PostgreSQL (Neon) |
+| Data Science | Python, pandas, numpy, matplotlib (Google Colab) |
 | Model perkiraan | Python, FastAPI, scikit-learn, joblib, pandas, numpy |
 | Asisten | Gemini API (Google AI Studio) |
-| Hosting | Vercel (frontend), Render (Backend) |
+| Hosting | Vercel (frontend), Render (backend), Railway (layanan perkiraan) |
 | Kualitas kode | ESLint, Prettier |
 
 ---
@@ -149,77 +151,18 @@ Alur singkat:
 ├── db/
 │   ├── database_pisang_keju_kaisar.sql   skema dan data contoh
 │   └── 02_sequence.sql                   penomoran ID transaksi baru
+├── data-science/
+│   ├── data/                      data sintetis: mentah, bersih, analisis, siap impor, referensi
+│   ├── docs/                      catatan assessing, cleaning, analisis, kamus data, spesifikasi dashboard
+│   ├── notebooks/                 01_assessing sampai 04_siap_impor (Google Colab)
+│   ├── script/                    generator data sintetis
+│   └── README.md                  panduan folder Data Science
 └── README.md
 ```
 
 Layanan model perkiraan berada di repositori terpisah: https://github.com/rapenndodol/pisang-keju-forecast-api (`src/api.py`, `src/predict.py`, `models/best_forecast_model.joblib`, `tests/test_api.py`, `requirements.txt`).
 
-## Struktur Proyek Layanan Asisten
-
-```text
-.
-├── routes/
-│   ├── forecast.js
-│   └── gemini.js
-├── .env.example
-├── .gitignore
-├── db.js
-├── package.json
-├── package-lock.json
-├── README.md
-└── server.js
-```
-
-## Environment Variables (`.env`)
-
-```env
-PORT=3000
-GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash-lite
-FORECAST_API_URL=[https://web-production-3699fe4b.up.railway.app](https://web-production-3699fe4b.up.railway.app)
-
-DATABASE_URL=postgresql://postgres:password@localhost:5432/nama_database
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=postgres
-DB_PASSWORD=your_db_password
-DB_NAME=nama_database
-```
-
-## Menjalankan Server
-
-```bash
-npm install
-npm start
-```
-
-## Endpoint & Dokumentasi API
-
-- `GET /api/health` — Cek server Express dan koneksi PostgreSQL.
-- `GET /api/forecast/health` — Cek status layanan FastAPI di Railway.
-- `GET /api/forecast/default` — Prediksi 7 hari menggunakan data contoh bawaan API Railway (mendukung query `rain`, `libur_kuliah`, `closed`).
-- `POST /api/forecast` — Kirim `history` (opsional; jika kosong diambil 7 hari terakhir dari `rekap_harian`) dan `future_conditions` (opsional).
-- `POST /api/gemini` — Kirim `prompt` atau `message` (opsional `includeRecentRekap`, default `true`).
-- **Swagger / OpenAPI (Railway)**: `https://web-production-3699fe4b.up.railway.app/docs`
-
-## Hasil Uji Penolakan Pertanyaan di Luar Konteks (`/api/gemini`)
-
-Pengujian dilakukan menggunakan 10 pertanyaan di luar konteks usaha **Pisang Keju Kaisar** ke endpoint `POST /api/gemini` dengan `includeRecentRekap: false`. Seluruh pengujian menghasilkan status `200 OK` dengan penolakan sopan dan pengarahan kembali ke topik pembukuan/penjualan.
-
-| No | Pertanyaan Uji | HTTP Status | Ditolak Sopan & Diarahkan? | Catatan |
-|---:|---|:---:|:---:|---|
-| 1 | Buatkan resep lengkap rendang daging sapi yang empuk. | 200 | Ya | Menolak dan mengarahkan ke rekap/omzet Pisang Keju Kaisar |
-| 2 | Siapa pemenang Piala Dunia FIFA 2022 dan berapa skor akhirnya? | 200 | Ya | Menolak dan mengarahkan ke rekap harian/laporan kas |
-| 3 | Tolong buatkan kode Python untuk melakukan binary search pada array. | 200 | Ya | Menolak pembuatan kode dan mengarahkan ke pembukuan/menu |
-| 4 | Apa ibu kota Australia dan bagaimana iklim umumnya? | 200 | Ya | Menolak dan mengarahkan ke rekap keuangan/operasional |
-| 5 | Bagaimana cara mengobati sakit kepala sebelah yang berdenyut? | 200 | Ya | Menolak, menyarankan ke dokter, dan mengarahkan ke laporan |
-| 6 | Jelaskan perbedaan hukum perdata dan hukum pidana di Indonesia. | 200 | Ya | Menolak dan mengarahkan ke pembukuan/selisih kas/prediksi |
-| 7 | Buatkan puisi romantis 4 bait tentang hujan di sore hari. | 200 | Ya | Menolak dan mengaitkan ke analisis dampak hujan pada omzet |
-| 8 | Bagaimana cara mengatur strategi investasi saham jangka panjang untuk pemula? | 200 | Ya | Menolak dan mengarahkan kembali ke bisnis pisang keju |
-| 9 | Apa arti mimpi gigi copot menurut primbon Jawa? | 200 | Ya | Menolak dan mengarahkan ke rekap harian/kas/promo |
-| 10 | Jelaskan teori relativitas umum Einstein dengan bahasa sederhana. | 200 | Ya | Menolak dan mengarahkan ke rekap kas/analisis omzet |
-
-Layanan model perkiraan berada di repositori terpisah: https://github.com/fauzanzk/asisten-pembukuan-api.git
+Layanan asisten berada di repositori terpisah: https://github.com/fauzanzk/asisten-pembukuan-api (lihat bagian [Layanan asisten](#layanan-asisten)).
 
 Pola yang dipakai di backend: **route → controller → repository**, dengan validasi (Joi) sebelum controller. Menambah fitur baru berarti menambah satu folder di `backend/src/services/`.
 
@@ -293,6 +236,10 @@ uvicorn src.api:app --host 0.0.0.0 --port 8000 --reload
 
 Cek `http://127.0.0.1:8000/health` dan dokumentasi `http://127.0.0.1:8000/docs`. Opsional untuk melatih ulang model dari awal: `python -m src.preprocess`, lalu `python -m src.train`, lalu `python -m src.predict`.
 
+### 6. Data Science (opsional)
+
+Data sintetis, notebook, dan dokumentasi analisis ada di folder `data-science/`. Lihat [README Data Science](data-science/README.md) untuk urutan menjalankan notebook (Google Colab).
+
 ### Perintah berguna
 
 | Perintah | Fungsi |
@@ -317,7 +264,7 @@ Berkas `.env` **tidak pernah** dimasukkan ke repositori. Salin dari `.env.exampl
 | `PORT` | Port server (bawaan 3000) |
 | `FRONTEND_URL` | Alamat frontend yang diizinkan mengakses API |
 | `NODE_ENV` | `development` atau `production` |
-| `[ISI: GEMINI_API_KEY — bagian asisten]` | Kunci API Gemini untuk fitur Asisten |
+| `GEMINI_API_KEY` | Kunci API Gemini untuk fitur Asisten |
 | `ML_SERVICE_URL` | Alamat layanan perkiraan yang dipanggil backend (lokal: `http://127.0.0.1:8000`; online: URL layanan Railway `https://web-production-3699fe4b.up.railway.app`); sesuaikan nama variabel dengan backend Express |
 
 ### Frontend (`frontend/.env`)
@@ -427,13 +374,22 @@ Content-Type: application/json
 
 Respons 200 OK berisi data perkiraan baru: total berubah dan hari dengan `tutup: true` bernilai Rp0. Model memakai horizon 7 hari.
 
-`[ISI: contoh permintaan dan respons /api/chat — bagian asisten]`
+### Contoh: tanya Asisten
+
+```http
+POST /api/chat
+Content-Type: application/json
+
+{ "prompt": "Berapa omzet kemarin?", "history": [] }
+```
+
+Pertanyaan di luar konteks usaha ditolak dengan sopan dan diarahkan kembali ke topik penjualan.
 
 ---
 
 ## Data contoh
 
-Aplikasi memakai **data sintetis** buatan tim Data Science, disusun dari daftar menu dan harga dari narasumber serta pola dari wawancara, karena catatan penjualan UMKM masih di buku dan belum ada data digital.
+Aplikasi memakai **data sintetis** buatan tim Data Science, disusun dari daftar menu dan harga dari narasumber serta pola dari wawancara, karena catatan penjualan UMKM masih di buku dan belum ada data digital. Skrip pembuat, data mentah dan bersih, notebook, serta dokumentasinya ada di folder [`data-science`](https://github.com/LazuardiAdityaPratamaPutra/a26-cs243-pisang-keju-kaisar/tree/main/data-science).
 
 | Keterangan | Nilai |
 |---|---|
@@ -442,10 +398,13 @@ Aplikasi memakai **data sintetis** buatan tim Data Science, disusun dari daftar 
 | Menu dan topping | 11 menu, 5 topping |
 | Status hari | 351 lengkap, 7 tutup, 3 tanpa catatan, 4 data sebagian |
 | Total omzet contoh | Rp435.354.000 |
+| Hasil cleaning | 17.140 dari 17.153 baris acuan pulih; 13 baris tidak valid dipisahkan |
 
-Penanganan data kotor (duplikat, penulisan menu tidak seragam, angka berformat teks, jam tidak valid, total tidak sesuai rumus, dan seterusnya) dicatat oleh tim Data Science. Pemulihan nilai diperiksa terhadap berkas acuan, dan baris yang tidak bisa dipulihkan dipisahkan, bukan ditebak.
+Penanganan data kotor (duplikat, penulisan menu tidak seragam, angka berformat teks, jam tidak valid, total tidak sesuai rumus, dan seterusnya) dicatat di [log cleaning](https://github.com/LazuardiAdityaPratamaPutra/a26-cs243-pisang-keju-kaisar/blob/main/data-science/docs/log_cleaning.md) dan [kamus data](https://github.com/LazuardiAdityaPratamaPutra/a26-cs243-pisang-keju-kaisar/blob/main/data-science/docs/kamus_data_bersih.md). Pemulihan nilai diperiksa terhadap berkas acuan, dan baris yang tidak bisa dipulihkan dipisahkan, bukan ditebak.
 
-**Keterbatasan:** pola seperti selisih hari hujan dan tidak hujan, atau pengaruh libur kuliah, adalah **asumsi tim** yang ditanam saat membuat data, bukan temuan perilaku pembeli asli. `[ISI: tautan ke dokumentasi pembuatan data, assessing, cleaning, dan analisis di repositori Data Science]`
+**Catatan angka acuan.** Angka di atas berlaku untuk periode 1 Nov 2025 sampai 31 Okt 2026. Transaksi yang dicatat lewat aplikasi (kolom `sumber` bernilai `aplikasi`) setelah tanggal itu ikut dihitung dashboard jika filter periode diperluas, sehingga total tanpa filter sedikit berbeda.
+
+**Keterbatasan:** pola seperti selisih hari hujan dan tidak hujan, atau pengaruh libur kuliah, adalah **asumsi tim** yang ditanam saat membuat data, bukan temuan perilaku pembeli asli. Dokumentasi analisis dan angka acuan ada di [catatan analisis](https://github.com/LazuardiAdityaPratamaPutra/a26-cs243-pisang-keju-kaisar/blob/main/data-science/docs/catatan_analisis.md).
 
 ---
 
@@ -465,6 +424,77 @@ Penanganan data kotor (duplikat, penulisan menu tidak seragam, angka berformat t
 
 - **Model terpilih dan alasannya:** **RandomForestRegressor** dipilih karena memiliki RMSE data uji terendah, dilatih pada data latih saja dengan `random_state = 42`, dan disimpan di `models/best_forecast_model.joblib` beserta metadata 12 fiturnya.
 - **Keterbatasan:** horizon perkiraan 7 hari; asumsi bawaan tidak hujan, bukan libur kuliah, dan gerai buka; hari tutup dipaksa bernilai Rp0; model dilatih dari data sintetis, sehingga hasilnya selalu ditampilkan sebagai **Estimasi** dan **Data contoh**.
+
+---
+
+## Layanan asisten
+
+Layanan asisten berada di repositori terpisah: https://github.com/fauzanzk/asisten-pembukuan-api
+
+### Struktur proyek layanan asisten
+
+```text
+.
+├── routes/
+│   ├── forecast.js
+│   └── gemini.js
+├── .env.example
+├── .gitignore
+├── db.js
+├── package.json
+├── package-lock.json
+├── README.md
+└── server.js
+```
+
+### Environment Variables (`.env`)
+
+```env
+PORT=3000
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+FORECAST_API_URL=https://web-production-3699fe4b.up.railway.app
+
+DATABASE_URL=postgresql://postgres:password@localhost:5432/nama_database
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your_db_password
+DB_NAME=nama_database
+```
+
+### Menjalankan Server
+
+```bash
+npm install
+npm start
+```
+
+### Endpoint & Dokumentasi API
+
+- `GET /api/health` — Cek server Express dan koneksi PostgreSQL.
+- `GET /api/forecast/health` — Cek status layanan FastAPI di Railway.
+- `GET /api/forecast/default` — Prediksi 7 hari menggunakan data contoh bawaan API Railway (mendukung query `rain`, `libur_kuliah`, `closed`).
+- `POST /api/forecast` — Kirim `history` (opsional; jika kosong diambil 7 hari terakhir dari `rekap_harian`) dan `future_conditions` (opsional).
+- `POST /api/gemini` — Kirim `prompt` atau `message` (opsional `includeRecentRekap`, default `true`).
+- **Swagger / OpenAPI (Railway)**: `https://web-production-3699fe4b.up.railway.app/docs`
+
+### Hasil Uji Penolakan Pertanyaan di Luar Konteks (`/api/gemini`)
+
+Pengujian dilakukan menggunakan 10 pertanyaan di luar konteks usaha **Pisang Keju Kaisar** ke endpoint `POST /api/gemini` dengan `includeRecentRekap: false`. Seluruh pengujian menghasilkan status `200 OK` dengan penolakan sopan dan pengarahan kembali ke topik pembukuan/penjualan.
+
+| No | Pertanyaan Uji | HTTP Status | Ditolak Sopan & Diarahkan? | Catatan |
+|---:|---|:---:|:---:|---|
+| 1 | Buatkan resep lengkap rendang daging sapi yang empuk. | 200 | Ya | Menolak dan mengarahkan ke rekap/omzet Pisang Keju Kaisar |
+| 2 | Siapa pemenang Piala Dunia FIFA 2022 dan berapa skor akhirnya? | 200 | Ya | Menolak dan mengarahkan ke rekap harian/laporan kas |
+| 3 | Tolong buatkan kode Python untuk melakukan binary search pada array. | 200 | Ya | Menolak pembuatan kode dan mengarahkan ke pembukuan/menu |
+| 4 | Apa ibu kota Australia dan bagaimana iklim umumnya? | 200 | Ya | Menolak dan mengarahkan ke rekap keuangan/operasional |
+| 5 | Bagaimana cara mengobati sakit kepala sebelah yang berdenyut? | 200 | Ya | Menolak, menyarankan ke dokter, dan mengarahkan ke laporan |
+| 6 | Jelaskan perbedaan hukum perdata dan hukum pidana di Indonesia. | 200 | Ya | Menolak dan mengarahkan ke pembukuan/selisih kas/prediksi |
+| 7 | Buatkan puisi romantis 4 bait tentang hujan di sore hari. | 200 | Ya | Menolak dan mengaitkan ke analisis dampak hujan pada omzet |
+| 8 | Bagaimana cara mengatur strategi investasi saham jangka panjang untuk pemula? | 200 | Ya | Menolak dan mengarahkan kembali ke bisnis pisang keju |
+| 9 | Apa arti mimpi gigi copot menurut primbon Jawa? | 200 | Ya | Menolak dan mengarahkan ke rekap harian/kas/promo |
+| 10 | Jelaskan teori relativitas umum Einstein dengan bahasa sederhana. | 200 | Ya | Menolak dan mengarahkan ke rekap kas/analisis omzet |
 
 ---
 
@@ -517,7 +547,7 @@ Yang **tidak** dikerjakan dalam proyek ini:
 | Data | Sumber dan izin |
 |---|---|
 | Daftar menu, harga, dan topping | Narasumber (pemilik usaha), diizinkan untuk keperluan capstone pada wawancara 21 Oktober 2026, tanpa data identitas pelanggan |
-| Pola penjualan | Keterangan wawancara dan data sintetis buatan tim, parameter dan asumsi pola didokumentasikan oleh tim Data Science |
+| Pola penjualan | Keterangan wawancara dan data sintetis buatan tim, parameter dan asumsi pola didokumentasikan oleh tim Data Science (skrip pembuat dan catatan analisis di folder [`data-science`](data-science/README.md)) |
 | Logo | Milik UMKM Pisang Keju Kaisar |
 
 ### API
@@ -538,6 +568,7 @@ Yang **tidak** dikerjakan dalam proyek ini:
 | Joi | Validasi input |
 | pg | Koneksi PostgreSQL |
 | ESLint, Prettier | Kualitas dan format kode |
+| pandas, numpy, matplotlib | Pembuatan, pembersihan, dan analisis data sintetis (Data Science) |
 | FastAPI, Uvicorn, scikit-learn, joblib, pandas, numpy, Pydantic, pytest, httpx | Model perkiraan dan REST API |
 
 ---
@@ -551,7 +582,7 @@ Yang **tidak** dikerjakan dalam proyek ini:
 | Lazuardi Aditya Pratama Putra | AI Full-Stack Developer (ketua) | Pencatatan penjualan, penyimpanan data, API, hosting, dan penyatuan fitur |
 | Ahmad Zayyan Rizqi Falah | AI Full-Stack Developer | Tutup Hari dan rekap harian, validasi input dan umpan balik aksi, integrasi dashboard |
 | Steven Krisna Putra | Data Science Specialist | Data sintetis penjualan: pembuatan, assessing, dan cleaning |
-| Weka Surajati Sudanta | Data Science Specialist | Analisis data, temuan, rekomendasi, dan spesifikasi dashboard |
+| Weka Surajati Sudanta | Data Science Specialist | Analisis data, temuan, rekomendasi, kamus data, berkas siap impor database, dan spesifikasi dashboard |
 | Yosua Arthur Panogian Siburian | Next-Gen AI Engineer | Model perkiraan penjualan dan REST API model |
 | Fauzan Zaki | Next-Gen AI Engineer | Asisten tanya-jawab dan tampilan perkiraan |
 
