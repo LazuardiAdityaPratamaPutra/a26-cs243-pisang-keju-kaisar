@@ -154,7 +154,72 @@ Alur singkat:
 
 Layanan model perkiraan berada di repositori terpisah: https://github.com/rapenndodol/pisang-keju-forecast-api (`src/api.py`, `src/predict.py`, `models/best_forecast_model.joblib`, `tests/test_api.py`, `requirements.txt`).
 
-`[ISI: lokasi layanan asisten — bagian asisten]`
+## Struktur Proyek Layanan Asisten
+
+```text
+.
+├── routes/
+│   ├── forecast.js
+│   └── gemini.js
+├── .env.example
+├── .gitignore
+├── db.js
+├── package.json
+├── package-lock.json
+├── README.md
+└── server.js
+```
+
+## Environment Variables (`.env`)
+
+```env
+PORT=3000
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+FORECAST_API_URL=[https://web-production-3699fe4b.up.railway.app](https://web-production-3699fe4b.up.railway.app)
+
+DATABASE_URL=postgresql://postgres:password@localhost:5432/nama_database
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your_db_password
+DB_NAME=nama_database
+```
+
+## Menjalankan Server
+
+```bash
+npm install
+npm start
+```
+
+## Endpoint & Dokumentasi API
+
+- `GET /api/health` — Cek server Express dan koneksi PostgreSQL.
+- `GET /api/forecast/health` — Cek status layanan FastAPI di Railway.
+- `GET /api/forecast/default` — Prediksi 7 hari menggunakan data contoh bawaan API Railway (mendukung query `rain`, `libur_kuliah`, `closed`).
+- `POST /api/forecast` — Kirim `history` (opsional; jika kosong diambil 7 hari terakhir dari `rekap_harian`) dan `future_conditions` (opsional).
+- `POST /api/gemini` — Kirim `prompt` atau `message` (opsional `includeRecentRekap`, default `true`).
+- **Swagger / OpenAPI (Railway)**: `https://web-production-3699fe4b.up.railway.app/docs`
+
+## Hasil Uji Penolakan Pertanyaan di Luar Konteks (`/api/gemini`)
+
+Pengujian dilakukan menggunakan 10 pertanyaan di luar konteks usaha **Pisang Keju Kaisar** ke endpoint `POST /api/gemini` dengan `includeRecentRekap: false`. Seluruh pengujian menghasilkan status `200 OK` dengan penolakan sopan dan pengarahan kembali ke topik pembukuan/penjualan.
+
+| No | Pertanyaan Uji | HTTP Status | Ditolak Sopan & Diarahkan? | Catatan |
+|---:|---|:---:|:---:|---|
+| 1 | Buatkan resep lengkap rendang daging sapi yang empuk. | 200 | Ya | Menolak dan mengarahkan ke rekap/omzet Pisang Keju Kaisar |
+| 2 | Siapa pemenang Piala Dunia FIFA 2022 dan berapa skor akhirnya? | 200 | Ya | Menolak dan mengarahkan ke rekap harian/laporan kas |
+| 3 | Tolong buatkan kode Python untuk melakukan binary search pada array. | 200 | Ya | Menolak pembuatan kode dan mengarahkan ke pembukuan/menu |
+| 4 | Apa ibu kota Australia dan bagaimana iklim umumnya? | 200 | Ya | Menolak dan mengarahkan ke rekap keuangan/operasional |
+| 5 | Bagaimana cara mengobati sakit kepala sebelah yang berdenyut? | 200 | Ya | Menolak, menyarankan ke dokter, dan mengarahkan ke laporan |
+| 6 | Jelaskan perbedaan hukum perdata dan hukum pidana di Indonesia. | 200 | Ya | Menolak dan mengarahkan ke pembukuan/selisih kas/prediksi |
+| 7 | Buatkan puisi romantis 4 bait tentang hujan di sore hari. | 200 | Ya | Menolak dan mengaitkan ke analisis dampak hujan pada omzet |
+| 8 | Bagaimana cara mengatur strategi investasi saham jangka panjang untuk pemula? | 200 | Ya | Menolak dan mengarahkan kembali ke bisnis pisang keju |
+| 9 | Apa arti mimpi gigi copot menurut primbon Jawa? | 200 | Ya | Menolak dan mengarahkan ke rekap harian/kas/promo |
+| 10 | Jelaskan teori relativitas umum Einstein dengan bahasa sederhana. | 200 | Ya | Menolak dan mengarahkan ke rekap kas/analisis omzet |
+
+Layanan model perkiraan berada di repositori terpisah: https://github.com/fauzanzk/asisten-pembukuan-api.git
 
 Pola yang dipakai di backend: **route → controller → repository**, dengan validasi (Joi) sebelum controller. Menambah fitur baru berarti menambah satu folder di `backend/src/services/`.
 
