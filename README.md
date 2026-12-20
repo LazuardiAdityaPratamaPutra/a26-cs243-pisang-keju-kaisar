@@ -93,7 +93,7 @@ Aturan hitung yang dipakai di seluruh aplikasi:
 | Database | PostgreSQL (Neon) |
 | Model perkiraan | Python, FastAPI, scikit-learn, joblib `[ISI: sesuaikan dengan kode tim AI Engineer]` |
 | Asisten | Gemini API (Google AI Studio) |
-| Hosting | Vercel (frontend), `[ISI: layanan backend]` |
+| Hosting | Vercel (frontend), Render (Backend) |
 | Kualitas kode | ESLint, Prettier |
 
 ---
@@ -366,7 +366,7 @@ Skenario yang diuji antara lain: catat satu dan banyak menu, input kosong atau t
 | Bagian | Layanan | Catatan |
 |---|---|---|
 | Frontend | Vercel | https://pisang-keju-kaisar.vercel.app/ |
-| Backend | `[ISI]` | `[ISI: alamat API]` |
+| Backend | Backend | https://a26-cs243-pisang-keju-kaisar.onrender.com |
 | Database | Neon (PostgreSQL) | Kata sandi hanya di variabel lingkungan layanan hosting |
 
 Kunci API dan kata sandi disimpan sebagai **variabel lingkungan** di layanan hosting, tidak pernah di repositori.
