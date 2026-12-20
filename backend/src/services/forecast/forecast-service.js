@@ -2,7 +2,11 @@ import { ServerError } from '../../exceptions/index.js';
 import { geserHari } from '../../utils/tanggal.js';
 import * as repo from './repositories/forecast-repositories.js';
 
-const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000';
+const ML_SERVICE_URL = (
+  process.env.ML_SERVICE_URL ||
+  process.env.FORECAST_API_URL ||
+  'http://127.0.0.1:8000'
+).replace(/\/+$/, '');
 const BATAS_WAKTU_MS = 15000;
 const JUMLAH_RIWAYAT = 45;
 const NAMA_HARI = [
