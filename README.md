@@ -61,7 +61,7 @@ Pisang Keju Kaisar adalah usaha olahan pisang goreng di Surabaya yang dijalankan
 | Fitur | Penjelasan |
 |---|---|
 | **Dashboard penjualan** | Kartu ringkasan, tren omzet harian, omzet mingguan, menu terlaris, topping terpopuler, jam ramai, serta perbandingan hari hujan dan tidak hujan. Ada filter rentang tanggal |
-| **Perkiraan omzet** | Perkiraan penjualan harian hingga 14 hari ke depan dari model buatan tim, berlabel **Estimasi** dan **Data contoh** |
+| **Perkiraan omzet** | Perkiraan penjualan harian hingga 7 hari ke depan dari model buatan tim, berlabel **Estimasi** dan **Data contoh** |
 | **Asisten tanya-jawab** | Pemilik bertanya tentang penjualan dalam bahasa sehari-hari, dijawab berdasarkan data penjualan. Pertanyaan yang datanya tidak ada dijawab "informasi belum ada" |
 
 Aturan hitung yang dipakai di seluruh aplikasi:
@@ -91,7 +91,7 @@ Aturan hitung yang dipakai di seluruh aplikasi:
 | Frontend | React 19, Vite, Tailwind CSS v4, Recharts |
 | Backend | Node.js (versi 20 atau lebih baru), Express 5, Joi (validasi), pg (PostgreSQL) |
 | Database | PostgreSQL (Neon) |
-| Model perkiraan | Python, FastAPI, scikit-learn, joblib `[ISI: sesuaikan dengan kode tim AI Engineer]` |
+| Model perkiraan | Python, FastAPI, scikit-learn, joblib, pandas, numpy |
 | Asisten | Gemini API (Google AI Studio) |
 | Hosting | Vercel (frontend), Render (Backend) |
 | Kualitas kode | ESLint, Prettier |
@@ -152,7 +152,9 @@ Alur singkat:
 └── README.md
 ```
 
-`[ISI: lokasi layanan model perkiraan dan asisten milik tim AI Engineer di repositori ini, bila ada]`
+Layanan model perkiraan berada di repositori terpisah: https://github.com/rapenndodol/pisang-keju-forecast-api (`src/api.py`, `src/predict.py`, `models/best_forecast_model.joblib`, `tests/test_api.py`, `requirements.txt`).
+
+`[ISI: lokasi layanan asisten — bagian asisten]`
 
 Pola yang dipakai di backend: **route → controller → repository**, dengan validasi (Joi) sebelum controller. Menambah fitur baru berarti menambah satu folder di `backend/src/services/`.
 
@@ -165,7 +167,7 @@ Pola yang dipakai di backend: **route → controller → repository**, dengan va
 - Node.js 20 atau lebih baru dan npm
 - Database PostgreSQL (akun gratis di [Neon](https://neon.tech) sudah cukup)
 - Git
-- `[ISI: Python 3.x, bila ingin menjalankan layanan perkiraan]`
+- Python 3.11+, bila ingin menjalankan layanan perkiraan (proyek diuji dengan Python 3.14)
 
 ### 1. Ambil kode
 
@@ -217,7 +219,14 @@ Untuk mencoba dari HP di jaringan Wi-Fi yang sama: `npm run dev -- --host`, lalu
 
 ### 5. Layanan perkiraan dan asisten (opsional)
 
-`[ISI: langkah menjalankan layanan Python dan layanan asisten oleh tim AI Engineer, termasuk perintah dan port yang dipakai]`
+Langkah menjalankan layanan model perkiraan (dari repositori terpisah `pisang-keju-forecast-api`):
+
+```bash
+python -m pip install -r requirements.txt
+uvicorn src.api:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Cek `http://127.0.0.1:8000/health` dan dokumentasi `http://127.0.0.1:8000/docs`. Opsional untuk melatih ulang model dari awal: `python -m src.preprocess`, lalu `python -m src.train`, lalu `python -m src.predict`.
 
 ### Perintah berguna
 
@@ -243,7 +252,8 @@ Berkas `.env` **tidak pernah** dimasukkan ke repositori. Salin dari `.env.exampl
 | `PORT` | Port server (bawaan 3000) |
 | `FRONTEND_URL` | Alamat frontend yang diizinkan mengakses API |
 | `NODE_ENV` | `development` atau `production` |
-| `[ISI: GEMINI_API_KEY dan alamat layanan perkiraan, sesuai kode tim AI Engineer]` | Kunci dan alamat layanan AI |
+| `[ISI: GEMINI_API_KEY — bagian asisten]` | Kunci API Gemini untuk fitur Asisten |
+| `ML_SERVICE_URL` | Alamat layanan perkiraan yang dipanggil backend (lokal: `http://127.0.0.1:8000`; online: URL layanan Railway `https://web-production-3699fe4b.up.railway.app`); sesuaikan nama variabel dengan backend Express |
 
 ### Frontend (`frontend/.env`)
 
@@ -273,7 +283,7 @@ Semua alamat berawalan `/api`. Galat selalu berbentuk:
 | 8 | POST | `/api/closing` | Simpan rekap harian | `tanggal`, `uang_hitungan`, `hari_hujan` | 200, 400 |
 | 9 | GET | `/api/closing/:tanggal` | Buka rekap harian | tidak ada | 200, 400, 404 |
 | 10 | GET | `/api/dashboard/{ringkasan, tren-harian, tren-mingguan, menu-terlaris, topping, jam-ramai, hujan}` | Data dashboard (7 endpoint) | `dari`, `sampai`, `urut` | 200, 400 |
-| 11 | GET | `/api/forecast` | Perkiraan omzet | `hari` (1 sampai 14, bawaan 7) | 200, 400, 500 |
+| 11 | GET, POST | `/api/forecast/default`, `/api/forecast/skenario`, `/api/forecast` | Perkiraan omzet 7 hari data contoh, hitung ulang dengan kondisi skenario, dan forecast histori | skenario: `hari` (7), `kondisi` (7 item berisi `hari_hujan`, `libur_kuliah`, `tutup`); horizon model 7 hari | 200, 400, 500 |
 | 12 | POST | `/api/chat` | Asisten tanya-jawab | `prompt`, `history` | 200, 400, 500 |
 
 Aturan penting:
@@ -306,7 +316,53 @@ Content-Type: application/json
 { "tanggal": "2026-12-08", "uang_hitungan": 250000, "hari_hujan": false }
 ```
 
-`[ISI: contoh permintaan dan respons /api/forecast dan /api/chat setelah dicocokkan dengan kode terbaru]`
+### Contoh: ambil perkiraan default
+
+```http
+GET /api/forecast/default
+```
+
+Respons (ringkas):
+
+```json
+{
+  "data": {
+    "label": "Estimasi",
+    "keterangan": "Data contoh",
+    "model": "RandomForestRegressor",
+    "data_terakhir": "2026-10-31",
+    "total": 10492735,
+    "prediksi": [
+      { "tanggal": "2026-11-01", "hari": "Minggu", "omzet": 1204865, "hujan": false, "libur_kuliah": false, "tutup": false }
+    ]
+  },
+  "label": "Estimasi"
+}
+```
+
+### Contoh: hitung ulang perkiraan dengan kondisi
+
+```http
+POST /api/forecast/skenario
+Content-Type: application/json
+
+{
+  "hari": 7,
+  "kondisi": [
+    { "hari_ke": 1, "hari_hujan": true, "libur_kuliah": false, "tutup": false },
+    { "hari_ke": 2, "hari_hujan": false, "libur_kuliah": false, "tutup": false },
+    { "hari_ke": 3, "hari_hujan": false, "libur_kuliah": false, "tutup": false },
+    { "hari_ke": 4, "hari_hujan": false, "libur_kuliah": false, "tutup": false },
+    { "hari_ke": 5, "hari_hujan": false, "libur_kuliah": false, "tutup": false },
+    { "hari_ke": 6, "hari_hujan": false, "libur_kuliah": false, "tutup": false },
+    { "hari_ke": 7, "hari_hujan": false, "libur_kuliah": false, "tutup": true }
+  ]
+}
+```
+
+Respons 200 OK berisi data perkiraan baru: total berubah dan hari dengan `tutup: true` bernilai Rp0. Model memakai horizon 7 hari.
+
+`[ISI: contoh permintaan dan respons /api/chat — bagian asisten]`
 
 ---
 
@@ -330,21 +386,20 @@ Penanganan data kotor (duplikat, penulisan menu tidak seragam, angka berformat t
 
 ## Model perkiraan penjualan
 
-`[ISI oleh tim AI Engineer]`
+- **Masalah yang diselesaikan model:** memperkirakan omzet harian **7 hari ke depan** agar pemilik bisa menyiapkan bahan dan operasional, serta melihat dampak hari hujan, libur kuliah, dan gerai tutup.
+- **Pengguna sasaran:** pemilik dan istri sebagai pengguna dashboard.
+- **Cara masalah ditangani sebelum ada solusi:** pemilik memperkirakan penjualan berdasarkan pengalaman; dashboard hanya menampilkan data historis tanpa perkiraan.
+- **Data dan tahap preprocessing:** data sintetis periode 1 November 2025–31 Oktober 2026 dengan 17.140 transaksi dan 365 hari (351 lengkap, 7 tutup, 3 hilang, 4 sebagian). Sebanyak 307 baris siap dilatih setelah 58 baris dikeluarkan (target kosong 7 baris, fitur kosong 52 baris). Data dibagi berdasarkan urutan waktu 80/20: 245 baris latih (8 November 2025–30 Agustus 2026) dan 62 baris uji (31 Agustus–31 Oktober 2026). Fitur yang dipakai (12): `day_of_week`, `is_weekend`, `day_of_month`, `month`, `libur_kuliah`, `is_closed`, `hari_hujan`, `lag_1`, `lag_2`, `lag_3`, `lag_7`, dan `rolling_mean_7`. Fitur lag/rolling hanya memakai nilai masa lalu sehingga tidak ada kebocoran data.
+- **Perbandingan model** (dilatih pada data latih dan uji yang sama, dengan metrik MAE, RMSE, dan MAPE):
 
-- **Masalah yang diselesaikan model:** `[ISI]`
-- **Pengguna sasaran:** `[ISI]`
-- **Cara masalah ditangani sebelum ada solusi:** `[ISI]`
-- **Data dan tahap preprocessing:** `[ISI]`
-- **Perbandingan model** (dilatih pada data latih dan uji yang sama, dengan metrik yang sama):
+| Model | MAE | RMSE | MAPE | Keterangan |
+|---|---:|---:|---:|---|
+| RandomForestRegressor | Rp234.717 | Rp312.697 | 17,60% | Model terpilih; RMSE uji terendah |
+| GradientBoostingRegressor | Rp245.370 | Rp324.285 | 18,51% | RMSE uji lebih tinggi |
+| Ridge | Rp252.777 | Rp338.951 | 19,79% | RMSE uji tertinggi |
 
-| Model | `[ISI: metrik 1, misalnya MAE]` | `[ISI: metrik 2, misalnya RMSE]` | Keterangan |
-|---|---|---|---|
-| `[ISI: model 1]` | `[ISI]` | `[ISI]` | `[ISI]` |
-| `[ISI: model 2]` | `[ISI]` | `[ISI]` | `[ISI]` |
-
-- **Model terpilih dan alasannya:** `[ISI]`
-- **Keterbatasan:** model dilatih dari data sintetis, sehingga hasilnya selalu ditampilkan sebagai **Estimasi** dan **Data contoh**.
+- **Model terpilih dan alasannya:** **RandomForestRegressor** dipilih karena memiliki RMSE data uji terendah, dilatih pada data latih saja dengan `random_state = 42`, dan disimpan di `models/best_forecast_model.joblib` beserta metadata 12 fiturnya.
+- **Keterbatasan:** horizon perkiraan 7 hari; asumsi bawaan tidak hujan, bukan libur kuliah, dan gerai buka; hari tutup dipaksa bernilai Rp0; model dilatih dari data sintetis, sehingga hasilnya selalu ditampilkan sebagai **Estimasi** dan **Data contoh**.
 
 ---
 
@@ -353,9 +408,10 @@ Penanganan data kotor (duplikat, penulisan menu tidak seragam, angka berformat t
 | Cakupan | Cara |
 |---|---|
 | Endpoint backend | Postman (alamat, isi permintaan, dan hasil yang diharapkan tiap endpoint) |
+| Model dan REST API perkiraan | `python -m pytest tests/test_api.py -v` (19 lulus) serta uji online `GET /health`, `GET /forecast/default`, dan `POST /forecast` |
 | Tampilan dan alur di HP | Uji manual lewat browser HP |
 | Uji bersama pemilik | Demo kepada Bapak Ahmad, masukannya dicatat |
-| Pencatatan hasil | `[ISI: tautan spreadsheet "Catatan Uji A26-CS243"]` |
+| Pencatatan hasil | `Catatan Uji A26-CS243.xlsx` |
 
 Skenario yang diuji antara lain: catat satu dan banyak menu, input kosong atau tidak valid ditolak dengan pesan yang jelas, ubah, batalkan, dan hapus catatan (total ikut berubah), Tutup Hari dengan uang pas, lebih, dan kurang Rp11.000, serta angka dashboard dibandingkan dengan hitungan manual dari dataset.
 
@@ -366,7 +422,8 @@ Skenario yang diuji antara lain: catat satu dan banyak menu, input kosong atau t
 | Bagian | Layanan | Catatan |
 |---|---|---|
 | Frontend | Vercel | https://pisang-keju-kaisar.vercel.app/ |
-| Backend | Backend | https://a26-cs243-pisang-keju-kaisar.onrender.com |
+| Backend | Render | https://a26-cs243-pisang-keju-kaisar.onrender.com |
+| Layanan perkiraan | Railway | https://web-production-3699fe4b.up.railway.app |
 | Database | Neon (PostgreSQL) | Kata sandi hanya di variabel lingkungan layanan hosting |
 
 Kunci API dan kata sandi disimpan sebagai **variabel lingkungan** di layanan hosting, tidak pernah di repositori.
@@ -416,7 +473,7 @@ Yang **tidak** dikerjakan dalam proyek ini:
 | Joi | Validasi input |
 | pg | Koneksi PostgreSQL |
 | ESLint, Prettier | Kualitas dan format kode |
-| `[ISI: FastAPI, scikit-learn, joblib, pandas, numpy, dan pustaka lain yang dipakai tim AI Engineer]` | Model perkiraan |
+| FastAPI, Uvicorn, scikit-learn, joblib, pandas, numpy, Pydantic, pytest, httpx | Model perkiraan dan REST API |
 
 ---
 
