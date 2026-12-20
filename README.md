@@ -157,10 +157,14 @@ Alur singkat:
 │   ├── notebooks/                 01_assessing sampai 04_siap_impor (Google Colab)
 │   ├── script/                    generator data sintetis
 │   └── README.md                  panduan folder Data Science
+├── ml_services/
+│   ├── main.py                    layanan perkiraan penjualan (FastAPI)
+│   ├── model.joblib               model terlatih
+│   └── requirements.txt           daftar pustaka Python
 └── README.md
 ```
 
-Layanan model perkiraan berada di repositori terpisah: https://github.com/rapenndodol/pisang-keju-forecast-api (`src/api.py`, `src/predict.py`, `models/best_forecast_model.joblib`, `tests/test_api.py`, `requirements.txt`).
+Layanan model perkiraan (FastAPI) ada di folder `ml_services/` repositori ini, dan juga tersedia sebagai repositori terpisah: https://github.com/rapenndodel/pisang-keju-forecast-api (`src/api.py`, `src/predict.py`, `models/best_forecast_model.joblib`, `tests/test_api.py`, `requirements.txt`).
 
 Layanan asisten berada di repositori terpisah: https://github.com/fauzanzk/asisten-pembukuan-api (lihat bagian [Layanan asisten](#layanan-asisten)).
 
