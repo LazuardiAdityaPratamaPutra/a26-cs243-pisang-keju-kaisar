@@ -80,7 +80,7 @@ Aturan hitung yang dipakai di seluruh aplikasi:
 3. Kalau ada catatan yang salah, buka **Riwayat hari ini** lalu pilih **Ubah**, **Batalkan**, atau **Hapus**.
 4. Setelah gerai tutup, buka tab **Tutup Hari**, isi **uang hasil hitungan**, centang **Hari ini hujan** bila perlu, lalu simpan. Hasilnya **Sesuai** atau besar selisihnya.
 5. Tab **Dashboard** menampilkan ringkasan dan grafik penjualan.
-6. `[ISI: tab Chatbot/Asisten, bila sudah dipasang di aplikasi]`
+6.Tab **Chatbot atau Asisten** menampilkan pesan dengan Asisten AI yang berasal dari Gemini API
 
 ---
 
